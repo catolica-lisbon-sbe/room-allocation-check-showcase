@@ -15,7 +15,7 @@
   <link rel="stylesheet" href="css/styles.css?v=20261201zzi">
   <style>.showcase-lock { display: flex; align-items: center; gap: 6px; margin: 10px 0 0; font-size: 14px; color: var(--muted-foreground); }
   .showcase-go { display: flex; flex-direction: column; align-items: flex-start; }
-  .as-front__end .as-cta[aria-disabled="true"] { background: rgba(255,255,255,.16); color: rgba(255,255,255,.72); }
+  .showcase-cta { cursor: not-allowed; }
   .as-front__end .showcase-lock { color: var(--header-foreground); opacity: .85; }
   @media (max-width: 520px) { .showcase-go { width: 100%; } }</style>
 </head>
@@ -48,7 +48,7 @@
         <p class="as-front__kicker">About this tool</p>
         <h2 class="as-front__lead" id="front-lead">Every class in a room that fits, before term starts.</h2>
         <p class="as-front__sub">Compares the students enrolled in each class with the seats in its room, and suggests free rooms or swaps.</p>
-        <div class="as-front__go"><span class="as-cta" aria-disabled="true">Check room allocation<span class="as-cta__arrow" aria-hidden="true"><svg class="as-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span></span><p class="showcase-lock"><svg class="as-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg><span>Restricted to staff</span></p></div>
+        <div class="as-front__go"><span class="as-cta showcase-cta" title="Restricted to staff">Check room allocation<span class="as-cta__arrow" aria-hidden="true"><svg class="as-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span></span><p class="showcase-lock"><svg class="as-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg><span>Restricted to staff</span></p></div>
       </div>
       <div class="as-front__demo">
         <div class="as-demo" id="front-demo">
@@ -123,7 +123,7 @@
 
     <section class="as-front__end" id="front-end" aria-label="Start">
       <h2 class="as-front__end-t">Ready when you are.</h2>
-      <div class="showcase-go"><span class="as-cta" aria-disabled="true">Check room allocation<span class="as-cta__arrow" aria-hidden="true"><svg class="as-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span></span><p class="showcase-lock"><svg class="as-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg><span>Restricted to staff</span></p></div>
+      <div class="showcase-go"><span class="as-cta showcase-cta" title="Restricted to staff">Check room allocation<span class="as-cta__arrow" aria-hidden="true"><svg class="as-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span></span><p class="showcase-lock"><svg class="as-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg><span>Restricted to staff</span></p></div>
     </section>
 
   </div>
