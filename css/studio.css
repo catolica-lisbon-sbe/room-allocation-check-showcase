@@ -1,0 +1,354 @@
+/* GENERATED from the Automation Studio design system (components/bundle.css, the shared tool parts) by tools/sync_design_system.py.
+   Do not edit here: change the design system, then run the script again. */
+
+body { margin: 0; font-family: var(--font-sans, "Barlow", "Segoe UI", system-ui, sans-serif); font-size: 14px; line-height: 20px; color: var(--foreground); background: var(--background); -webkit-font-smoothing: antialiased; }
+.as-row { display: flex; flex-wrap: wrap; gap: var(--space-2); align-items: center; padding: var(--space-4); }
+.as-stack { display: flex; flex-direction: column; gap: var(--space-4); padding: var(--space-4); }
+.as-icon { flex: none; }
+.as-spin { animation: as-spin 1s linear infinite; }
+@keyframes as-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .as-spin { animation: none; } * { transition: none !important; } }
+
+/* Button: compact sizes, radius (4px) corners */
+.as-btn { display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2); font: inherit; font-size: 13px; font-weight: 500; line-height: 18px; height: 32px; padding: 0 var(--space-3); border-radius: var(--radius); border: 1px solid transparent; cursor: pointer; white-space: nowrap; text-decoration: none; transition: background-color 150ms ease-out, transform 150ms ease-out; }
+.as-btn:active { transform: translateY(1px); }
+.as-btn:focus-visible, .as-input:focus-visible, .as-linkcard:focus-visible, .as-tile:focus-visible, .as-runlist__row:focus-visible, .as-pagehead a:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+.as-btn:disabled { opacity: .5; cursor: not-allowed; transform: none; }
+.as-btn--sm { height: 28px; padding: 0 10px; font-size: 12px; }
+.as-btn--lg { height: 40px; padding: 0 var(--space-4); font-size: 14px; }
+.as-btn--icon { width: 32px; padding: 0; }
+.as-btn--default { background: var(--primary); color: var(--primary-foreground); }
+.as-btn--default:hover { background: var(--primary-hover); transition: none; }
+.as-btn--secondary { background: var(--secondary); color: var(--secondary-foreground); }
+.as-btn--secondary:hover { background: var(--accent); }
+.as-btn--outline { background: var(--background); color: var(--foreground); border-color: var(--input); }
+.as-btn--outline:hover { background: var(--accent); }
+.as-btn--ghost { background: transparent; color: var(--foreground); }
+.as-btn--ghost:hover { background: var(--accent); }
+.as-btn--destructive { background: var(--destructive); color: var(--destructive-foreground); }
+.as-btn--link { background: none; color: var(--primary-text); padding: 0; height: auto; text-decoration: underline; text-underline-offset: 3px; }
+.as-btn--on-header { background: transparent; color: var(--header-foreground); border-color: var(--header-foreground); }
+.as-btn--on-header:hover { background: var(--brand-exec); }
+.as-pagehead .as-btn:focus-visible { outline-color: var(--header-foreground); }
+
+/* Field */
+.as-field { display: flex; flex-direction: column; gap: 6px; max-width: 320px; }
+.as-field__label { font-size: 13px; line-height: 18px; font-weight: 500; }
+.as-input { font: inherit; font-size: 14px; height: 32px; padding: 0 10px; border: 1px solid var(--input); border-radius: var(--radius); background: var(--background); color: var(--foreground); }
+.as-input::placeholder { color: var(--muted-foreground); }
+.as-field--error .as-input { border-color: var(--destructive); }
+.as-field__msg { margin: 0; display: flex; gap: var(--space-1); align-items: center; font-size: 12px; line-height: 16px; color: var(--muted-foreground); }
+.as-field--error .as-field__msg { color: var(--destructive); }
+
+/* StatusBadge */
+.as-status { display: inline-flex; align-items: center; gap: var(--space-1); height: 22px; padding: 0 var(--space-2) 0 6px; border-radius: var(--radius-none); font-size: 12px; font-weight: 500; line-height: 16px; color: var(--foreground); white-space: nowrap; }
+.as-status--running { background: var(--status-running-soft); } .as-status--running .as-icon { color: var(--status-running); }
+.as-status--success { background: var(--status-success-soft); } .as-status--success .as-icon { color: var(--status-success); }
+.as-status--failed { background: var(--status-failed-soft); } .as-status--failed .as-icon { color: var(--status-failed); }
+.as-status--warning { background: var(--status-warning-soft); } .as-status--warning .as-icon { color: var(--status-warning); }
+.as-status--paused, .as-status--queued { background: var(--status-idle-soft); } .as-status--paused .as-icon, .as-status--queued .as-icon { color: var(--status-idle); }
+
+/* Breadcrumb (from PageHeader) */
+.as-crumbs ol { list-style: none; margin: 0 0 var(--space-2); padding: 0; display: flex; flex-wrap: wrap; font-size: 12px; line-height: 16px; font-weight: 500; }
+.as-crumbs li + li::before { content: "/"; margin: 0 6px; opacity: .8; }
+.as-crumbs a { color: inherit; text-decoration: none; } .as-crumbs a:hover { text-decoration: underline; }
+
+/* ---- Shared tool components: built from existing DS parts (PageHeader, StepCard number, StatusBadge, Alert, LinkCard card) ---- */
+.as-visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* ToolHeader = PageHeader + a logo row. Same title size, padding, breadcrumb and white rule. */
+.as-tool { background: var(--header); color: var(--header-foreground); }
+.as-tool__inner { max-width: 1200px; margin: 0 auto; padding: var(--space-4) var(--space-8) var(--space-8); }
+.as-tool__top { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); padding-bottom: var(--space-6); }
+.as-tool__logo { display: block; width: 200px; height: auto; }
+.as-tool__wordmark { font-weight: 700; font-size: 15px; }
+.as-tool__actions { display: flex; align-items: center; gap: var(--space-2); }
+.as-lang { display: inline-flex; gap: 2px; padding: 2px; border: 1px solid var(--header-foreground); border-radius: var(--radius); }
+.as-lang__opt { font: inherit; font-size: 12px; font-weight: 600; min-width: 32px; height: 26px; padding: 0 8px; background: transparent; color: var(--header-foreground); border: 0; border-radius: var(--radius); cursor: pointer; }
+.as-lang__opt.is-on { background: var(--header-foreground); color: var(--header); }
+.as-lang__opt:focus-visible { outline: 2px solid var(--header-foreground); outline-offset: 2px; }
+.as-tool__crumbs ol { margin-bottom: var(--space-2); }
+.as-tool__crumbs a:focus-visible { outline: 2px solid var(--header-foreground); outline-offset: 2px; }
+.as-tool__crumbbar { margin-top: var(--space-4); color: var(--header-foreground); opacity: .85; } /* breadcrumb at the bottom of the header, under the title */
+.as-tool__crumbbar ol { margin: 0; }
+.as-tool__studio { display: inline-flex; align-items: center; gap: 6px; } /* >_ Automation Studio in the breadcrumb */
+.as-tool__title-row:last-child, .as-tool__title-row:has(+ .as-tool__crumbbar) { border-bottom: 0; padding-bottom: 0; } /* the line under the title only separates a description */
+.as-tool__crumbbar a:focus-visible { outline: 2px solid var(--header-foreground); outline-offset: 2px; }
+.as-tool__title-row { display: flex; align-items: flex-end; flex-wrap: wrap; gap: var(--space-2) var(--space-3); padding-bottom: var(--space-3); border-bottom: 1px solid var(--header-foreground); }
+.as-tool__title { margin: 0; font-size: 32px; line-height: 40px; font-weight: 700; }
+.as-tool__home { color: inherit; text-decoration: none; } /* logo and title link to the front page (homeHref) */
+.as-tool__home:hover { opacity: .85; } /* no underline */
+.as-tool__home:focus-visible { outline: 2px solid var(--header-foreground); outline-offset: 4px; }
+.as-tool__tag { align-self: center; display: inline-flex; align-items: center; height: 20px; padding: 0 8px; font-size: 12px; font-weight: 500; border-radius: var(--radius-none); border: 1px solid var(--header-foreground); box-sizing: border-box; }
+.as-tool__tag--beta { background: var(--header-foreground); color: var(--header); }
+.as-tool__actions { flex-wrap: wrap; justify-content: flex-end; } /* everything in this row is 32px tall (buttons, language switch, theme toggle, notice), so it lines up */
+.as-tool__notice { display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 var(--space-3); box-sizing: border-box; font-size: 13px; font-weight: 500; line-height: 18px; white-space: nowrap; border: 1px solid var(--header-foreground); border-radius: var(--radius-none); }
+.as-tool__desc { margin: var(--space-3) 0 0; font-size: 14px; line-height: 20px; max-width: 640px; }
+
+/* FileDrop: Field-style edges and radius (4px) */
+.as-drop { display: flex; flex-direction: column; align-items: center; gap: var(--space-2); padding: var(--space-8) var(--space-6); text-align: center; border: 1px dashed var(--input); border-radius: var(--radius); background: var(--background); transition: border-color 150ms ease-out, background-color 150ms ease-out; }
+.as-drop.is-over { border-style: solid; border-color: var(--primary); background: var(--accent); }
+.as-drop--pick { cursor: pointer; } .as-drop--pick:hover { border-color: var(--primary); }
+.as-drop--loaded { border-style: solid; border-color: var(--border); background: var(--card); }
+.as-drop--error { border-style: solid; border-color: var(--destructive); }
+.as-drop__icon { color: var(--primary-text); }
+.as-drop--loaded .as-drop__icon { color: var(--status-success); }
+.as-drop--error .as-drop__icon { color: var(--destructive); }
+.as-drop__title { font-size: 15px; line-height: 20px; font-weight: 600; }
+.as-drop__hint { font-size: 12px; line-height: 16px; color: var(--muted-foreground); max-width: 420px; }
+.as-drop__actions { display: flex; align-items: center; gap: var(--space-4); margin-top: var(--space-2); }
+.as-drop__sample { font-size: 13px; color: var(--primary-text); text-decoration: underline; text-underline-offset: 3px; }
+.as-source { display: inline-flex; align-items: center; gap: var(--space-1); margin: var(--space-2) 0 0; font-size: 12px; line-height: 16px; color: var(--muted-foreground); }
+.as-source--ok .as-icon { color: var(--status-success); }
+.as-source--warn .as-icon { color: var(--status-warning); }
+.as-source--bad { color: var(--destructive); }
+.as-source--info .as-icon { color: var(--primary-text); }
+
+/* StatTile: the LinkCard card. Tone shows only as the icon in the detail line. */
+.as-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: var(--space-3); }
+.as-stat { padding: var(--space-4); background: var(--card); border: 1px solid var(--border); border-radius: var(--radius-lg); box-shadow: var(--shadow-card); }
+.as-stat__label { font-size: 13px; line-height: 18px; font-weight: 500; color: var(--muted-foreground); }
+.as-stat__value { font-size: 32px; line-height: 40px; font-weight: 700; margin-top: var(--space-1); font-variant-numeric: tabular-nums; }
+.as-stat__detail { display: flex; align-items: center; gap: var(--space-1); font-size: 12px; line-height: 16px; color: var(--muted-foreground); }
+.as-stat--ok .as-stat__detail .as-icon { color: var(--status-success); } .as-stat--warn .as-stat__detail .as-icon { color: var(--status-warning); } .as-stat--bad .as-stat__detail .as-icon { color: var(--status-failed); }
+
+/* TrustNote: the catalogue's neutral Alert */
+.as-trust { display: flex; gap: var(--space-3); align-items: flex-start; padding: var(--space-3) var(--space-4); background: var(--background); border: 1px solid var(--border); border-radius: var(--radius-lg); font-size: 13px; line-height: 18px; }
+.as-trust > .as-icon { color: var(--primary-text); margin-top: 1px; }
+.as-trust__title { font-weight: 600; font-size: 14px; line-height: 20px; }
+.as-trust__text { color: var(--muted-foreground); }
+
+/* ---- Motion (shared values; the app's lib/motion.ts holds the same) ---- */
+:root {
+  --font-sans: "Barlow", "Segoe UI", system-ui, sans-serif; /* tokens.json type.families */
+  --font-mono: "Geist Mono", ui-monospace, "Cascadia Code", Consolas, monospace;
+  --motion-fast: 150ms; --motion-base: 250ms; --motion-slow: 500ms;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1); /* CSS stand-in for the springs */
+  --ease-studio: var(--ease-out); --ease-overshoot: var(--ease-spring); /* same names as the apps' Tailwind tokens */
+  --motion-enter: 700ms; /* CSS stand-in duration for spring.enter (with --ease-spring) */
+  --motion-pop: 400ms;   /* CSS stand-in duration for spring.pop and spring.layout */
+  --stagger: 100ms; --stagger-tight: 60ms;
+}
+@keyframes as-rise { from { opacity: 0; transform: translateY(var(--as-rise-y, 16px)); filter: blur(6px); } to { opacity: 1; transform: none; filter: blur(0); } }
+@keyframes as-pop { from { opacity: 0; transform: scale(0.4); } to { opacity: 1; transform: none; } }
+@keyframes as-draw { from { stroke-dashoffset: var(--as-draw-len, 24); } to { stroke-dashoffset: 0; } } /* one draw: icon paths are 24 long; set --as-draw-len: 1 on paths with pathLength="1" */
+@keyframes as-fill-down { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+@keyframes as-rule { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes as-row-in { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: none; } }
+
+/* 6. FileDrop: springs up on drag-over, icon lifts, the check draws on load */
+.as-drop { transition: border-color var(--motion-fast) var(--ease-out), background-color var(--motion-fast) var(--ease-out), transform var(--motion-base) var(--ease-spring); }
+.as-drop.is-over { transform: scale(1.01); }
+.as-drop__icon { transition: transform var(--motion-base) var(--ease-spring); }
+.as-drop.is-over .as-drop__icon { transform: translateY(-4px); }
+.as-drop--loaded .as-drop__icon path { stroke-dasharray: 24; animation: as-draw var(--motion-pop) var(--ease-out) backwards; }
+
+/* 7. StatusBadge: the success check draws itself */
+.as-status--success .as-icon path, .as-verdict--ok .as-icon path { stroke-dasharray: 24; animation: as-draw var(--motion-pop) var(--ease-out) 100ms backwards; }
+
+/* ToolHeader programme accent (line under the header, Beta tag) */
+.as-tool__prog { height: 4px; }
+[data-theme="dark"] .as-tool:not(:has(.as-tool__prog)) { border-bottom: 4px solid var(--brand-blue); } /* dark: Azul Institucional line under every tool header (light already has the Azul band); programme tools use their own colour */
+.as-prog--ug { background: var(--brand-ug); color: var(--brand-black); } .as-prog--ug-intl { background: var(--brand-ug-intl); color: var(--brand-black); }
+.as-prog--msc { background: var(--brand-msc); color: var(--brand-black); } .as-prog--exec-masters { background: var(--brand-exec-masters); color: var(--brand-black); }
+[data-theme="dark"] .as-tool__tag--beta:not([class*="as-prog--"]) { background: var(--brand-blue); border-color: var(--brand-blue); color: var(--brand-white); } /* dark: Beta filled Azul, white text 5.1:1; programme tools keep their colour */
+
+/* ---- Dark theme, after motion.dev: near-black grounds, hairlines, glow. Mono labels (after motion.dev) apply in both themes, so their rules use :root. Same radii as light: only colours change ---- */
+[data-theme="dark"] body { background: var(--background); }
+:root .as-hero__eyebrow, :root .as-section__kicker, :root .as-howto__kicker, :root .as-front__kicker, :root .as-front__need-t, :root .as-wf__h, :root .as-wf__rule, :root .as-demo__label,
+:root .as-crumbs, :root .as-tool__tag, :root .as-status, :root .as-sheet,
+:root .as-tt__tab, :root .as-tt__dayname, :root .as-term, :root .as-course__label, :root .as-exams__label, :root .sc-name, :root .sc-tabs span,
+:root .sc-table th, :root .as-avail__table thead th, :root .as-heat__table thead th,
+:root .as-stat__label, :root .as-legend, :root .as-btn, :root .as-lang__opt,
+:root .as-cf__btn, :root .as-tool__notice {
+  font-family: var(--font-mono, "Geist Mono", ui-monospace, monospace); text-transform: uppercase; letter-spacing: 0.06em; font-size: 11px; font-weight: 500;
+}
+:root .as-btn--link { text-transform: none; letter-spacing: 0; font-family: inherit; font-size: 13px; }
+[data-theme="dark"] .as-pagehead, [data-theme="dark"] .as-tool { border-bottom: 1px solid var(--border); }
+[data-theme="dark"] .as-pagehead__row, [data-theme="dark"] .as-tool__title-row { border-bottom-color: var(--border); }
+[data-theme="dark"] .as-tool__notice { border-color: var(--border); }
+[data-theme="dark"] .as-linkcard, [data-theme="dark"] .as-stat, [data-theme="dark"] .as-card, [data-theme="dark"] .sc-card { box-shadow: none; }
+[data-theme="dark"] .as-linkcard:hover { box-shadow: none; border-color: rgba(237,237,236,0.28); background: var(--popover); }
+[data-theme="dark"] .as-hero--light { background: radial-gradient(60% 90% at 85% 15%, rgba(62,152,255,0.20), rgba(62,152,255,0) 70%), var(--background); }
+[data-theme="dark"] .as-hero--blue { background: radial-gradient(70% 110% at 88% 0%, rgba(0,97,255,0.55), rgba(0,97,255,0) 62%), radial-gradient(50% 70% at 0% 100%, rgba(62,152,255,0.12), rgba(62,152,255,0) 70%), var(--hero-dark); box-shadow: inset 0 0 0 1px var(--border); }
+[data-theme="dark"] .sc-tabs span.on, [data-theme="dark"] .as-tt__tab.is-on { background: var(--foreground); color: var(--background); }
+[data-theme="dark"] .as-sheet.is-on { box-shadow: inset 0 -2px 0 var(--primary); }
+[data-theme="dark"] .as-acc__bar { background: var(--card); color: var(--foreground); border: 1px solid var(--border); }
+[data-theme="dark"] .as-acc__bar:hover { background: var(--popover); border-color: rgba(237,237,236,0.28); }
+[data-theme="dark"] .as-acc__chev { color: var(--primary-text); }
+
+/* ThemeToggle: square outline button, on the header band by default. Shows the theme you switch to and turns as it swaps. */
+.as-theme { display: inline-grid; place-items: center; width: 32px; height: 32px; padding: 0; font: inherit; color: var(--header-foreground); background: transparent; border: 1px solid var(--header-foreground); border-radius: var(--radius); cursor: pointer; }
+.as-theme:hover { background: var(--brand-exec); } /* darker on the blue header, like as-btn--on-header */
+.as-theme:focus-visible { outline: 2px solid var(--header-foreground); outline-offset: 2px; }
+.as-theme--default { color: var(--foreground); border-color: var(--input); }
+.as-theme--default:hover { background: var(--accent); }
+.as-theme--default:focus-visible { outline-color: var(--ring); }
+.as-theme__icon { display: inline-grid; place-items: center; }
+.as-theme__icon.is-swapping { animation: as-theme-turn var(--motion-base) var(--ease-out); }
+@keyframes as-theme-turn { from { opacity: 0; transform: rotate(-90deg) scale(0.6); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .as-theme__icon.is-swapping { animation: as-fade var(--motion-base) linear; } }
+@keyframes as-fade { from { opacity: 0; } to { opacity: 1; } }
+[data-theme="dark"] .as-theme { border-color: var(--border); color: var(--foreground); }
+[data-theme="dark"] .as-theme:hover { background: var(--popover); border-color: rgba(237,237,236,0.28); }
+
+/* Verdict: scheduling meaning, so the slot-* set (never status-*). Word + icon always. */
+.as-verdict--ok { background: var(--slot-fits); color: var(--slot-ink); }
+.as-verdict--warn { background: var(--slot-tolerance); color: var(--slot-ink); }
+.as-verdict--bad { background: var(--slot-conflict); color: var(--slot-conflict-ink); }
+.as-verdict .as-icon { color: inherit; }
+
+/* PromptMark ">_" motion, after Motion's OSS Hero: staggered spring entrance (rise 12px, un-blur, fade),
+   then the cursor blinks three times and stays on. Hover nudges the arrow forward. */
+.as-prompt { display: inline-block; flex: none; color: var(--brand-blue); overflow: visible; } /* Azul Institucional (the logo blue) in both themes */
+.as-prompt__arrow, .as-prompt__cursor { transform-box: fill-box; --as-rise-y: 12px; }
+.as-prompt__arrow { animation: as-rise var(--motion-enter) var(--ease-spring) 100ms backwards; transition: transform var(--motion-pop) var(--ease-spring); }
+.as-prompt__cursor { animation: as-rise var(--motion-enter) var(--ease-spring) 220ms backwards, as-blink 1s steps(1, end) 1000ms 3; }
+.as-prompt:hover .as-prompt__arrow { transform: translateX(4px); }
+.as-prompt--still .as-prompt__arrow, .as-prompt--still .as-prompt__cursor { animation: none; }
+@keyframes as-blink { 50% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .as-prompt__arrow, .as-prompt__cursor { animation: none; transition: none; } .as-prompt:hover .as-prompt__arrow { transform: none; } }
+
+/* StudioCredit: "Brought to you by >_ Automation Studio", one quiet centred line under a hairline at the foot of every tool */
+.as-credit { border-top: 1px solid var(--border); background: var(--background); padding: 20px 16px calc(24px + env(safe-area-inset-bottom, 0px)); }
+.as-credit__line { margin: 0; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px 8px; font-size: 13px; line-height: 18px; color: var(--muted-foreground); }
+.as-credit__brand { display: inline-flex; align-items: center; gap: 6px; color: var(--foreground); text-decoration: none; }
+.as-credit__name { font-weight: 700; }
+a.as-credit__brand:hover .as-credit__name { text-decoration: underline; text-underline-offset: 3px; }
+
+/* ConfirmDialog: the Studio's alert dialog (native <dialog>, so plain-HTML tools use the same classes). The action names the result, never "OK"; Cancel is focused first. */
+.as-confirm { width: min(440px, calc(100vw - 32px)); max-width: none; padding: 24px; border: 1px solid var(--border); border-radius: var(--radius-lg); background: var(--popover); color: var(--popover-foreground); box-shadow: var(--shadow-popover); }
+.as-confirm::backdrop { background: rgba(19, 19, 19, .45); }
+.as-confirm[open] { animation: as-confirm-in 150ms var(--ease-out); }
+@keyframes as-confirm-in { from { opacity: 0; transform: translateY(8px) scale(.98); } }
+.as-confirm__title { margin: 0 0 8px; font-size: 18px; line-height: 24px; font-weight: 700; }
+.as-confirm__text { margin: 0; font-size: 14px; line-height: 20px; color: var(--muted-foreground); }
+.as-confirm__actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; margin: 24px 0 0; }
+@media (prefers-reduced-motion: reduce) { .as-confirm[open] { animation: none; } }
+
+/* ToolFront: a tool's front page body. Hero with ONE big start button (and an optional live DemoPlayer), then tabs:
+   How it works as a static technical workflow (input -> processing -> output) and Personal data (GDPR), optional to read.
+   A closing start panel, and a start bar that docks at the bottom while neither start button is on screen. */
+.as-front { max-width: 1200px; margin: 0 auto; padding: 0 32px 64px; }
+body:has(.as-front:not([hidden])) .as-tool__desc { display: none; } /* the hero says it: no header description on the front page */
+body:has(.as-front:not([hidden])) .as-tool__title-row { border-bottom: 0; padding-bottom: 0; }
+.as-front__hero { display: grid; grid-template-columns: minmax(0, 1fr); gap: 56px; align-items: center; padding: 56px 0 40px; }
+.as-front__hero--demo { grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); }
+.as-front__kicker { margin: 0; color: var(--primary-text); }
+.as-front__lead { margin: 10px 0 0; max-width: 820px; font-size: 40px; line-height: 46px; font-weight: 700; letter-spacing: -0.015em; color: var(--foreground); text-wrap: balance; }
+.as-front__sub { margin: 14px 0 0; max-width: 520px; font-size: 17px; line-height: 26px; color: var(--muted-foreground); }
+.as-front__go { margin-top: 28px; }
+.as-front__access { display: flex; align-items: center; gap: 6px; margin: 12px 0 0; font-size: 13px; line-height: 18px; color: var(--muted-foreground); }
+.as-front__need { margin-top: 24px; max-width: 520px; padding: 14px 16px; border: 1px solid var(--border); border-radius: var(--radius-lg); background: var(--card); }
+.as-front__need-t { margin: 0; color: var(--muted-foreground); }
+.as-front__need ul { margin: 8px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 6px; font-size: 14px; line-height: 20px; }
+.as-front__need li { display: flex; gap: 8px; align-items: flex-start; }
+.as-front__need li .as-icon { margin-top: 2px; color: var(--primary-text); }
+.as-front__need li b { font-weight: 500; } .as-front__need li span span { color: var(--muted-foreground); }
+
+/* The start button: the page's one primary action. Bigger than any other button; one per screen. */
+.as-cta { display: inline-flex; align-items: center; gap: 12px; height: 56px; padding: 0 22px 0 26px; border-radius: var(--radius); background: var(--primary); color: var(--primary-foreground); font: inherit; font-size: 18px; font-weight: 700; text-decoration: none; white-space: nowrap; box-shadow: var(--shadow-cta, 0 8px 24px -8px color-mix(in srgb, var(--primary) 60%, transparent)); transition: background-color 150ms var(--ease-out), transform 150ms var(--ease-out); }
+.as-cta:hover { background: var(--primary-hover); }
+.as-cta:active { transform: translateY(1px); }
+.as-cta:focus-visible { outline: 3px solid var(--ring); outline-offset: 3px; }
+.as-cta__arrow { display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; border-radius: var(--radius); background: color-mix(in srgb, var(--primary-foreground) 16%, transparent); transition: transform 250ms var(--ease-spring); }
+.as-cta:hover .as-cta__arrow { transform: translateX(4px); }
+.as-cta--sm { height: 40px; gap: 8px; padding: 0 12px 0 16px; font-size: 15px; box-shadow: none; }
+.as-cta--sm .as-cta__arrow { width: 24px; height: 24px; }
+.as-cta[aria-disabled="true"], .as-cta.is-off, .as-cta[aria-disabled="true"]:hover, .as-cta.is-off:hover { background: var(--muted); color: var(--muted-foreground); box-shadow: none; transform: none; cursor: not-allowed; } /* inactive until what it needs is filled in */
+.as-cta[aria-disabled="true"] .as-cta__arrow, .as-cta.is-off .as-cta__arrow { background: transparent; transform: none; }
+
+/* Hero entrance: rises in once when it scrolls into view */
+.as-front--armed .as-front__intro > *, .as-front--armed .as-front__demo { opacity: 0; }
+.as-front--armed.is-in .as-front__intro > *, .as-front--armed.is-in .as-front__demo { opacity: 1; animation: as-rise var(--motion-enter) var(--ease-spring) backwards; }
+.as-front--armed.is-in .as-front__intro > :nth-child(2) { animation-delay: 60ms; } .as-front--armed.is-in .as-front__intro > :nth-child(3) { animation-delay: 120ms; }
+.as-front--armed.is-in .as-front__intro > :nth-child(4) { animation-delay: 180ms; } .as-front--armed.is-in .as-front__intro > :nth-child(n+5) { animation-delay: 240ms; }
+.as-front--armed.is-in .as-front__demo { animation-delay: 200ms; }
+
+/* Tabs: How it works | Personal data (GDPR). Underline tabs, no motion. */
+.as-front__about { padding: 24px 0 64px; }
+.as-front__tabs { display: flex; gap: 4px; border-bottom: 1px solid var(--border); }
+.as-front__tab { display: inline-flex; align-items: center; gap: 6px; margin-bottom: -1px; padding: 10px 14px; border: 0; border-bottom: 2px solid transparent; background: none; font: inherit; font-size: 15px; font-weight: 600; color: var(--muted-foreground); cursor: pointer; }
+.as-front__tab:hover { color: var(--foreground); }
+.as-front__tab[aria-selected="true"] { color: var(--foreground); border-bottom-color: var(--primary); }
+.as-front__tab:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+.as-front__panel { padding-top: 24px; }
+.as-front__h { margin: 0; font-size: 24px; line-height: 30px; font-weight: 700; color: var(--foreground); }
+
+/* Workflow: three columns, Input -> Processing -> Output. Format tags in mono; processing framed in primary. */
+.as-wf { display: grid; grid-template-columns: minmax(0, 1fr) 28px minmax(0, 1.25fr) 28px minmax(0, 1fr); margin-top: 20px; align-items: stretch; }
+.as-wf__col { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.as-wf__h { margin: 0 0 4px; color: var(--muted-foreground); }
+.as-wf__list { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px; }
+.as-wf__node { position: relative; padding: 10px 12px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--card); }
+.as-wf__top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.as-wf__node b { font-size: 14px; line-height: 20px; font-weight: 600; color: var(--foreground); }
+.as-wf__node p { margin: 4px 0 0; font-size: 13px; line-height: 18px; color: var(--muted-foreground); }
+.as-wf__node code { font: 12px/18px "Geist Mono", ui-monospace, monospace; color: var(--foreground); }
+.as-wf__fmt { padding: 1px 6px; border: 1px solid var(--border); border-radius: var(--radius); font: 500 10px/14px "Geist Mono", ui-monospace, monospace; letter-spacing: .04em; color: var(--muted-foreground); white-space: nowrap; }
+.as-wf__proc { flex: 1; display: flex; flex-direction: column; gap: 8px; padding: 12px; border: 1px solid var(--primary); border-radius: var(--radius-lg); background: var(--accent); }
+.as-wf__proc .as-wf__node { background: var(--background); }
+.as-wf__proc .as-wf__node + .as-wf__node::before { content: ""; position: absolute; left: 22px; top: -9px; width: 1px; height: 8px; background: var(--primary); }
+.as-wf__n { margin-right: 6px; font: 500 11px/16px "Geist Mono", ui-monospace, monospace; color: var(--primary-text); }
+.as-wf__rule { margin: auto 0 0; padding-top: 4px; color: var(--primary-text); }
+.as-wf__arrow { display: flex; align-items: center; justify-content: center; color: var(--muted-foreground); }
+.as-wf__decide { margin: auto 0 0; padding: 10px 12px; border: 1px dashed var(--input); border-radius: var(--radius); font-size: 13px; line-height: 18px; color: var(--foreground); }
+.as-wf__decide b { font-weight: 600; }
+
+/* Closing start panel, on the header colour, with the start button in white */
+.as-front__end { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px 32px; padding: 32px; border-radius: var(--radius-lg); background: var(--header); color: var(--header-foreground); }
+.as-front__end-t { margin: 0; font-size: 26px; line-height: 32px; font-weight: 700; color: inherit; }
+.as-front__end .as-cta { background: var(--brand-white); color: var(--brand-blue); box-shadow: none; }
+.as-front__end .as-cta:hover { background: var(--brand-white); }
+.as-front__end .as-cta__arrow { background: color-mix(in srgb, var(--brand-blue) 10%, transparent); }
+
+/* Docked start bar */
+.as-front__dock { position: fixed; z-index: 40; right: 24px; bottom: 24px; display: flex; align-items: center; gap: 16px; padding: 8px 8px 8px 16px; border: 1px solid var(--border); border-radius: var(--radius-lg); background: var(--popover); box-shadow: var(--shadow-popover); opacity: 0; transform: translateY(16px); pointer-events: none; transition: opacity 250ms var(--ease-out), transform 400ms var(--ease-spring); }
+.as-front__dock.is-on { opacity: 1; transform: none; pointer-events: auto; }
+.as-front__dock-t { font-size: 14px; font-weight: 600; color: var(--foreground); }
+@media (max-width: 899px) {
+  .as-front__hero, .as-front__hero--demo { grid-template-columns: minmax(0, 1fr); gap: 32px; padding: 32px 0 24px; }
+  .as-wf { grid-template-columns: minmax(0, 1fr); }
+  .as-wf__arrow { height: 28px; } .as-wf__arrow .as-icon { transform: rotate(90deg); }
+}
+@media (max-width: 640px) {
+  .as-front { padding: 0 16px 48px; }
+  .as-front__lead { font-size: 30px; line-height: 36px; } .as-front__sub { font-size: 16px; line-height: 24px; }
+  .as-front__go .as-cta, .as-front__end .as-cta { width: 100%; justify-content: space-between; }
+  .as-front__end { padding: 24px 20px; }
+  .as-front__dock { left: 12px; right: 12px; bottom: 12px; justify-content: space-between; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .as-front--armed .as-front__intro > *, .as-front--armed .as-front__demo { opacity: 1; animation: none !important; }
+  .as-cta, .as-cta__arrow, .as-front__dock { transition: none; }
+}
+
+/* ToolFront GDPR notes: the same tiles as the workflow (title, mono tag, one line), three across, one column on phones */
+.as-gdpr { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); margin-top: 20px; }
+
+/* DemoPlayer: a looping demo on sample data, in a small app frame with a header bar, a pointer, a caption and step dots */
+.as-demo__tools { display: flex; align-items: center; margin-bottom: 10px; }
+.as-demo__label { color: var(--muted-foreground); }
+.as-demo__play { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--background); font: inherit; font-size: 13px; color: var(--foreground); cursor: pointer; }
+.as-demo__play:focus-visible, .as-demo__dots button:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+.as-demo__screen { position: relative; overflow: hidden; border: 1px solid var(--border); border-radius: var(--radius-lg); background: var(--background); box-shadow: var(--shadow-popover); }
+.as-demo__bar { display: flex; align-items: center; gap: 8px; padding: 8px 12px; background: var(--header); color: var(--header-foreground); font-size: 12px; font-weight: 700; }
+.as-demo__bar i { width: 8px; height: 8px; border-radius: 50%; background: currentColor; opacity: .4; }
+.as-demo__body { padding: 14px; }
+.as-demo__pointer { position: absolute; left: 0; top: 0; z-index: 3; width: 22px; height: 22px; pointer-events: none; color: var(--foreground); filter: drop-shadow(0 2px 3px rgba(0, 0, 0, .25)); transition: transform 700ms cubic-bezier(.65, 0, .35, 1); }
+.as-demo:not(.is-started) .as-demo__pointer { opacity: 0; } /* hidden while the first screen waits (startDelay) */
+.as-demo__pointer svg { display: block; }
+.as-demo__pointer::after { content: ""; position: absolute; left: -9px; top: -9px; width: 22px; height: 22px; border: 2px solid var(--primary); border-radius: 50%; opacity: 0; }
+.as-demo__pointer.is-click::after { animation: as-demo-tap 450ms var(--ease-out); }
+@keyframes as-demo-tap { from { opacity: 1; transform: scale(.3); } to { opacity: 0; transform: scale(1.4); } }
+.as-demo__caption { display: flex; align-items: center; gap: 10px; margin: 12px 0 0; min-height: 22px; font-size: 14px; line-height: 20px; color: var(--foreground); }
+.as-demo__n { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; border-radius: 50%; background: var(--primary); color: var(--primary-foreground); font-size: 12px; font-weight: 700; }
+.as-demo__foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 10px; } /* under the demo: step dots left, Pause / Play right */
+.as-demo__dots { display: flex; gap: 6px; }
+.as-demo__dots button { position: relative; overflow: hidden; width: 28px; height: 4px; padding: 0; border: 0; border-radius: 2px; background: var(--border); cursor: pointer; }
+.as-demo__dots button.is-done { background: var(--primary); }
+.as-demo__dots button.is-on::after { content: ""; position: absolute; inset: 0; background: var(--primary); transform-origin: left; animation: as-demo-fill var(--dur, 3000ms) linear forwards; }
+.as-demo.is-paused .as-demo__dots button.is-on::after { animation: none; transform: none; }
+@keyframes as-demo-fill { from { transform: scaleX(0); } }
+@media (prefers-reduced-motion: reduce) { .as-demo__dots button.is-on::after { animation: none; } .as-demo__pointer { display: none; } }
