@@ -222,8 +222,8 @@ body { margin: 0; font-family: var(--font-sans, "Barlow", "Segoe UI", system-ui,
 /* Verdict: scheduling meaning, so the slot-* set (never status-*). Word + icon always. */
 .as-verdict--ok { background: var(--slot-fits); color: var(--slot-ink); }
 .as-verdict--warn { background: var(--slot-tolerance); color: var(--slot-ink); }
-.as-verdict--bad { background: var(--slot-conflict); color: var(--slot-conflict-ink); }
-.as-verdict .as-icon { color: inherit; }
+.as-verdict--bad { background: var(--slot-conflict-soft); color: var(--slot-ink); box-shadow: inset 0 0 0 1px var(--border); }   /* pale, as in the grid; the X stays red */
+.as-verdict .as-icon { color: inherit; } .as-verdict--bad .as-icon { color: var(--slot-conflict); }
 
 /* PromptMark ">_" motion, after Motion's OSS Hero: staggered spring entrance (rise 12px, un-blur, fade),
    then the cursor blinks three times and stays on. Hover nudges the arrow forward. */
