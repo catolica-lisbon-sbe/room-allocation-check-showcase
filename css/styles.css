@@ -34,17 +34,8 @@ button, input, select { font: inherit; }
 /* ---- Header: ToolHeader (notice, Clear data and the theme toggle all come from the design system) ---- */
 
 /* ---- Page ---- */
-main { max-width: 1200px; margin: 0 auto; padding: var(--space-6) var(--space-8) var(--space-2); }
 /* Front page (ToolFront) or the check: one at a time */
 #front[hidden], #check[hidden] { display: none; }
-.to-front { margin: 0 0 var(--space-4); font-size: 14px; }
-.to-front a { display: inline-flex; align-items: center; gap: 4px; color: var(--primary-text); text-decoration: none; }
-.to-front a:hover { text-decoration: underline; text-underline-offset: 3px; }
-.to-front { display: flex; justify-content: space-between; gap: var(--space-4); }
-.to-front a[hidden] { display: none; }
-.panel { background: var(--background); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: var(--space-6); margin-bottom: var(--space-4); }
-[data-theme="dark"] .panel { background: var(--card); }
-.panel h2 { font-size: 20px; line-height: 28px; color: var(--foreground); margin-bottom: var(--space-3); }
 .privacy { margin: var(--space-4) 0 0; }
 
 /* ---- Files: three FileDrop boxes, left-aligned because each holds its own steps ---- */
@@ -58,16 +49,9 @@ main { max-width: 1200px; margin: 0 auto; padding: var(--space-6) var(--space-8)
 /* A box that holds its file turns green (with a check instead of the upload arrow) */
 .files .as-drop.is-ready { border-style: solid; border-color: var(--status-success); background: var(--status-success-soft); }
 .files .as-drop.is-ready::before { background: var(--status-success); -webkit-mask-image: var(--ico-check); mask-image: var(--ico-check); }
-/* "Show the results": appears once both files are in */
-.go-results { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: var(--space-3) var(--space-4); margin-top: var(--space-4); }
-.go-results[hidden] { display: none; }
-.go-results__t { margin: 0; font-weight: 600; color: var(--status-success); }
-.go-results__clear { margin-right: auto; }
+/* "Next: See the results": greyed out until both files are in */
 /* Not ready yet: the text is grey and the links do nothing (the inactive start button is in the design system) */
-.go-results.is-off .go-results__t { color: var(--muted-foreground); font-weight: 400; }
-.go-results.is-warn .go-results__t { color: var(--destructive); font-weight: 600; } /* files for different semesters */
-.to-front a.is-off { color: var(--muted-foreground); cursor: not-allowed; }
-.to-front a.is-off:hover { text-decoration: none; }
+.as-gobar.is-warn .as-gobar__status { color: var(--destructive); font-weight: 600; } /* files for different semesters */
 #drop-enrol, #drop-caps { cursor: pointer; }
 #drop-enrol details, #drop-enrol .howto, #drop-caps details, #drop-caps .howto { cursor: auto; }
 .as-drop.drag { border-style: solid; border-color: var(--primary); background: var(--accent); transform: scale(1.01); }
@@ -84,7 +68,15 @@ main { max-width: 1200px; margin: 0 auto; padding: var(--space-6) var(--space-8)
 .fetch-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); margin: var(--space-2) 0 2px; }
 .fetch-row:focus-within label.as-btn { outline: 2px solid var(--ring); outline-offset: 2px; }
 .fetch-row select.as-input { max-width: 100%; }
-.caps-download { align-self: flex-start; margin-bottom: 2px; } /* box 3: under its choose button, like box 2's semester list */
+button.link { font: inherit; padding: 0; border: 0; background: none; color: var(--primary-text); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+/* Box 3: the rooms and their seats, editable (Make-up Classes layout) */
+#rooms-box > p { font-size: 13px; line-height: 18px; }
+.caps-table { max-height: 320px; overflow: auto; margin-top: var(--space-2); border: 1px solid var(--border); border-radius: var(--radius); background: var(--background); }
+.caps-mini { width: 100%; border-collapse: collapse; font-size: 13px; }
+.caps-mini th { position: sticky; top: 0; background: var(--muted); text-align: left; font-weight: 600; padding: 6px 8px; }
+.caps-mini td { padding: 3px 8px; border-top: 1px solid var(--border); }
+.caps-mini .num { text-align: right; width: 1%; white-space: nowrap; }
+.caps-mini input.as-input { width: 76px; height: 28px; text-align: right; font-size: 13px; }
 .howto .link, .howto summary, .howto a { color: var(--primary-text); font-weight: 600; }
 .howto .link { text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
 /* Both boxes: the hint keeps two lines, so the buttons line up side by side */
@@ -145,7 +137,7 @@ main { max-width: 1200px; margin: 0 auto; padding: var(--space-6) var(--space-8)
 /* Problems table: the catalogue's data table, hairlines, a 4px slot-colour edge per row */
 .table-wrap { overflow: auto; max-height: 75vh; /* about one screen; the list scrolls inside, like the Excel view */ border: 1px solid var(--border); border-radius: var(--radius-lg); background: var(--background); }
 table.grid { width: 100%; border-collapse: collapse; font-size: 14px; }
-.grid th { position: sticky; top: 0; background: var(--background); color: var(--muted-foreground); text-align: left; font-size: 13px; font-weight: 500; padding: var(--space-2); border-bottom: 1px solid var(--border); }
+.grid th { position: sticky; top: 0; z-index: 2; background: var(--background); color: var(--muted-foreground); text-align: left; font-size: 13px; font-weight: 500; padding: var(--space-2); border-bottom: 1px solid var(--border); }
 .grid th small { font-weight: 400; }
 .grid th { background: var(--muted); color: var(--foreground); font-weight: 600; }
 .grid td { padding: var(--space-2); border-bottom: 1px solid var(--border); vertical-align: top; }
@@ -287,13 +279,10 @@ table.sheet { border-collapse: collapse; font-size: 13px; white-space: nowrap; t
   .grid td.fit .fit-n { display: inline; }
 }
 @media (max-width: 520px) {
-  .go-results .as-cta { width: 100%; justify-content: space-between; }
   .as-tool__inner { padding: var(--space-4) var(--space-4) var(--space-6); }
   .as-tool__top { flex-wrap: wrap; }
   .as-tool__actions { flex-wrap: wrap; }
   .as-tool__title { font-size: 24px; line-height: 32px; }
-  main { padding: var(--space-4) var(--space-4) var(--space-2); }
-  .panel { padding: var(--space-4); }
   .filters label { flex: 1 1 45%; }
   .filters select, .filters input { min-width: 0; width: 100%; }
 }

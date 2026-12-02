@@ -31,7 +31,7 @@
   var STEPS = [
     { caption: 'Add the clean Fenix file', target: '[data-t="enrol"]' },
     { caption: 'Get the timetable: every box turns green', target: '[data-t="bullet"] .rd-btn' },
-    { caption: 'Click Show the results', target: '.rd-go' },
+    { caption: 'Click Next: See the results', target: '.rd-go' },
     { caption: 'Click Overbooked to see the problems', target: '.rd-tile.over', duration: 3200 },
     { caption: 'Pick a free room of the right size', target: '.rd-chip', duration: 3400 },
     { caption: 'Change the rules if you need to', target: '[data-t="rules"]', duration: 3400 }
@@ -47,7 +47,7 @@
         box('enrol', done >= 1, 'Enrolments (Fenix)', '<span class="rd-btn">Choose the clean file</span><span class="rd-mut">or drop it here</span>', 'Clean file · 1,204 sections') +
         box('bullet', done >= 2, 'Room allocation (Bullet)', '<span class="rd-btn">Get timetable from Bullet</span>', 'Semester 1 · 829 classes') +
         box('', true, 'Room capacities', '', 'Built in · 25 rooms') + '</div>' +
-        (done >= 2 ? '<div class="rd-gobar"><span>All set: both files are in.</span><span class="rd-go">Show the results →</span></div>' : '') + '</div>';
+        (done >= 2 ? '<div class="rd-gobar"><span>All set: both files are in.</span><span class="rd-go">Next: See the results →</span></div>' : '') + '</div>';
     }
     var tab = done >= 6 ? 'rules' : 'cards', body;
     if (tab === 'cards') {

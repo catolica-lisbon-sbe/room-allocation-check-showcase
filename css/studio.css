@@ -144,6 +144,32 @@ body { margin: 0; font-family: var(--font-sans, "Barlow", "Segoe UI", system-ui,
 .as-drop.is-over .as-drop__icon { transform: translateY(-4px); }
 .as-drop--loaded .as-drop__icon path { stroke-dasharray: 24; animation: as-draw var(--motion-pop) var(--ease-out) backwards; }
 
+/* GoBar: the bottom of a tool's files page, as in Room Allocation Check. Left: Clear data, with "Try with sample data" under it. Right: one status line (grey until ready, green when ready) and the start button, inactive until every file is in. */
+.as-gobar { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: var(--space-3) var(--space-4); margin-top: var(--space-4); }
+.as-gobar[hidden] { display: none; }
+.as-gobar__left { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-2); margin-right: auto; } /* Clear data on top, "Try with sample data" below it */
+.as-gobar__try { color: var(--primary-text); border-color: var(--primary); } /* "Try with sample data": white fill, blue line, under Clear data */
+.as-gobar + .as-trust { margin-top: var(--space-4); } /* the privacy note sits apart from the start button */
+.as-gobar__status { margin: 0; font-weight: 600; color: var(--status-success); }
+.as-gobar.is-off .as-gobar__status { color: var(--muted-foreground); font-weight: 400; }
+@media (max-width: 640px) { .as-gobar .as-cta { width: 100%; justify-content: space-between; } }
+
+/* ToolPage and ToolPanel: the working pages of a tool (files, form, results) under the ToolHeader. Compact, as in Make-up Classes: a files page fits one window. */
+.as-page { box-sizing: border-box; max-width: 1200px; margin: 0 auto; padding: var(--space-4) var(--space-8) var(--space-2); }
+.as-page__nav { display: flex; justify-content: space-between; align-items: center; gap: var(--space-4); margin: 0 0 var(--space-3); font-size: 15px; line-height: 20px; font-weight: 700; }
+.as-page__nav a { display: inline-flex; align-items: center; gap: 4px; color: var(--primary-text); text-decoration: none; }
+.as-page__nav a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.as-page__nav a:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+.as-page__nav a.is-off { color: var(--muted-foreground); cursor: not-allowed; }
+.as-page__nav a.is-off:hover { text-decoration: none; }
+.as-page__nav a[hidden] { display: none; }
+.as-page__nav-r { display: inline-flex; align-items: center; gap: var(--space-4); margin-left: auto; }
+.as-panel { background: var(--background); color: var(--foreground); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: var(--space-4) 20px; margin: 0 0 var(--space-4); }
+.as-panel__title { margin: 0 0 var(--space-1); font-size: 20px; line-height: 28px; font-weight: 700; color: var(--foreground); }
+.as-panel__lead { margin: 0 0 var(--space-3); font-size: 15px; line-height: 22px; color: var(--foreground); }
+.as-drops { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: var(--space-2); }
+@media (max-width: 640px) { .as-page { padding-left: var(--space-4); padding-right: var(--space-4); } .as-panel { padding: var(--space-4); } }
+
 /* 7. StatusBadge: the success check draws itself */
 .as-status--success .as-icon path, .as-verdict--ok .as-icon path { stroke-dasharray: 24; animation: as-draw var(--motion-pop) var(--ease-out) 100ms backwards; }
 
@@ -231,7 +257,7 @@ a.as-credit__brand:hover .as-credit__name { text-decoration: underline; text-und
    How it works as a static technical workflow (input -> processing -> output) and Personal data (GDPR), optional to read.
    A closing start panel, and a start bar that docks at the bottom while neither start button is on screen. */
 .as-front { max-width: 1200px; margin: 0 auto; padding: 0 32px 64px; }
-body:has(.as-front:not([hidden])) .as-tool__desc { display: none; } /* the hero says it: no header description on the front page */
+body:has(.as-front) .as-tool__desc { display: none; } /* a tool with a front page shows no header description on any page: the hero says it, and the header lines up like Room Allocation Check */
 body:has(.as-front:not([hidden])) .as-tool__title-row { border-bottom: 0; padding-bottom: 0; }
 .as-front__hero { display: grid; grid-template-columns: minmax(0, 1fr); gap: 56px; align-items: center; padding: 56px 0 40px; }
 .as-front__hero--demo { grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); }

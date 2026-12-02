@@ -10,9 +10,9 @@
   <!-- Theme before the first paint: the saved choice (shared "studio-theme" key), else the system's. -->
   <script>try{var t=localStorage.getItem('studio-theme');if(!t&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)t='dark';document.documentElement.setAttribute('data-theme',t||'light');}catch(e){document.documentElement.setAttribute('data-theme','light');}</script>
   <!-- Automation Studio design system: tokens and shared tool parts (copied, never edited here), then the app's own styles. -->
-  <link rel="stylesheet" href="css/tokens.css?v=20261201zzi">
-  <link rel="stylesheet" href="css/studio.css?v=20261201zzi">
-  <link rel="stylesheet" href="css/styles.css?v=20261201zzi">
+  <link rel="stylesheet" href="css/tokens.css?v=20261202e">
+  <link rel="stylesheet" href="css/studio.css?v=20261202e">
+  <link rel="stylesheet" href="css/styles.css?v=20261202e">
   <style>.showcase-lock { display: flex; align-items: center; gap: 6px; margin: 10px 0 0; font-size: 14px; color: var(--muted-foreground); }
   .showcase-go { display: flex; flex-direction: column; align-items: flex-start; }
   .showcase-cta { cursor: not-allowed; }
@@ -53,7 +53,7 @@
       <div class="as-front__demo">
         <div class="as-demo" id="front-demo">
           <div class="as-demo__tools">
-            <span class="as-demo__label">Live demo · sample data</span>
+            <span class="as-demo__label">Live demo</span>
           </div>
           <div class="as-demo__screen" aria-hidden="true">
             <div class="as-demo__bar"><i></i><i></i><i></i><span>Room Allocation Check</span></div>
@@ -82,7 +82,7 @@
             <ul class="as-wf__list">
               <li class="as-wf__node"><div class="as-wf__top"><b>Enrolments · Fenix</b><span class="as-wf__fmt">.xlsx</span></div><p>Cleaned by the macro: no student names or numbers.</p></li>
               <li class="as-wf__node"><div class="as-wf__top"><b>Room allocation · Bullet</b><span class="as-wf__fmt">API · .csv</span></div><p>One click on Get timetable from Bullet, or an extraction file.</p></li>
-              <li class="as-wf__node"><div class="as-wf__top"><b>Room capacities</b><span class="as-wf__fmt">built in</span></div><p>Seats per room; a newer list can be dropped in.</p></li>
+              <li class="as-wf__node"><div class="as-wf__top"><b>Room capacities</b><span class="as-wf__fmt">built in</span></div><p>Seats per room; a new list can be loaded.</p></li>
               <li class="as-wf__node"><div class="as-wf__top"><b>Rules · you</b><span class="as-wf__fmt">form</span></div><p>When a class counts as overbooked or too big.</p></li>
             </ul>
           </div>
@@ -132,8 +132,8 @@
     <p class="as-credit__line"><span>Brought to you by</span> <span class="as-credit__brand"><svg class="as-prompt" id="credit-mark" width="17" height="14" viewBox="0 0 132 107.3" aria-hidden="true"><g class="as-prompt__arrow"><path fill="currentColor" transform="scale(0.5)" d="M26.8 0L0 26.8L80.6 107.3L0 187.9L26.8 214.6L134.1 107.3Z"/></g><rect class="as-prompt__cursor" fill="currentColor" x="77" y="88.3" width="55" height="19"/></svg><span class="as-credit__name">Automation Studio</span></span> <span class="as-credit__year">&copy; 2026</span></p>
   </footer>
 
-  <script src="js/theme.js?v=20261201zzi"></script>
-  <script src="js/credit.js?v=20261201zzi"></script>
-  <script src="js/showcase.js?v=20261201zzi"></script>
+  <script src="js/theme.js?v=20261202e"></script>
+  <script src="js/credit.js?v=20261202e"></script>
+  <script src="js/showcase.js?v=20261202e"></script>
 </body>
 </html>
