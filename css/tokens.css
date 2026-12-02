@@ -75,9 +75,10 @@
   --status-failed-soft: #fbe6e9;
   --status-idle: #6b6b6b;
   --status-idle-soft: #ececec;
-  --slot-fits: #d6efe6;
+  --slot-fits: #5cc896;
   --slot-tolerance: #fde7c8;
   --slot-conflict: #b4233c;
+  --slot-conflict-soft: #f9dde1;
   --slot-teaching: #e6dafd;
   --slot-unavailable: #e4e4e4;
   --slot-holiday: #efefef;
@@ -205,9 +206,10 @@
   --status-failed-soft: #3a1a1f;
   --status-idle: #9a9a9a;
   --status-idle-soft: #2a2a2a;
-  --slot-fits: #173d33;
+  --slot-fits: #1d7557;
   --slot-tolerance: #4a3516;
   --slot-conflict: #f0727f;
+  --slot-conflict-soft: #3a1a1f;
   --slot-teaching: #36295a;
   --slot-unavailable: #2a2a2a;
   --slot-holiday: #242424;
