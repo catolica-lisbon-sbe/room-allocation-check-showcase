@@ -240,7 +240,7 @@ body { margin: 0; font-family: var(--font-sans, "Barlow", "Segoe UI", system-ui,
 .as-credit { border-top: 1px solid var(--border); background: var(--background); padding: 20px 16px calc(24px + env(safe-area-inset-bottom, 0px)); }
 .as-credit__line { margin: 0; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px 8px; font-size: 13px; line-height: 18px; color: var(--muted-foreground); }
 .as-credit__brand { display: inline-flex; align-items: center; gap: 6px; color: var(--foreground); text-decoration: none; }
-.as-credit__name { font-weight: 700; }
+.as-credit__name { font-weight: 700; text-transform: uppercase; letter-spacing: .04em; }   /* AUTOMATION STUDIO, in caps in every tool */
 a.as-credit__brand:hover .as-credit__name { text-decoration: underline; text-underline-offset: 3px; }
 
 /* ConfirmDialog: the Studio's alert dialog (native <dialog>, so plain-HTML tools use the same classes). The action names the result, never "OK"; Cancel is focused first. */
