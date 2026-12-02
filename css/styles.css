@@ -16,7 +16,7 @@ button, input, select { font: inherit; }
 :focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
 
 /* Icons drawn with a mask, so they take the text colour (Lucide shapes, as in the design system) */
-.ico::before, .drop-status.ok::before, .drop-status.err::before, .drop-status.warn::before {
+.ico::before, .drop-status.err::before, .drop-status.warn::before {
   content: ""; display: inline-block; flex: none; width: 14px; height: 14px; margin-right: 6px; vertical-align: -2px;
   background: currentColor; -webkit-mask: var(--ico) center / contain no-repeat; mask: var(--ico) center / contain no-repeat;
 }
@@ -62,7 +62,7 @@ button, input, select { font: inherit; }
 .drop-pick { cursor: pointer; text-decoration: underline; text-decoration-color: var(--border); text-underline-offset: 3px; }
 .drop-pick:hover { color: var(--foreground); text-decoration-color: currentColor; }
 .drop-status { margin-top: auto; padding-top: var(--space-2); font-size: 13px; line-height: 18px; font-weight: 600; color: var(--primary-text); }
-.drop-status.ok { color: var(--status-success); } .drop-status.ok::before { --ico: var(--ico-check); }
+.drop-status.ok { color: var(--status-success); }   /* no ✓: the box already shows one (as in Make-up Classes) */
 .drop-status.err { color: var(--destructive); } .drop-status.err::before { --ico: var(--ico-x); }
 .drop-status.warn { color: var(--status-warning); } .drop-status.warn::before { --ico: var(--ico-alert); }
 .fetch-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); margin: var(--space-2) 0 2px; }

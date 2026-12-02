@@ -47,7 +47,7 @@
         box('enrol', done >= 1, 'Fenix enrolments', '<span class="rd-btn">Choose the clean file</span><span class="rd-mut">or drop it here</span>', 'Clean file · 1,204 sections') +
         box('bullet', done >= 2, 'Bullet timetable', '<span class="rd-btn">Get timetable from Bullet</span>', 'Semester 1 · 829 classes') +
         box('', true, 'Room capacity', '', 'Built in · 25 rooms') + '</div>' +
-        (done >= 2 ? '<div class="rd-gobar"><span>All set: both files are in.</span><span class="rd-go">Next: See the results →</span></div>' : '') + '</div>';
+        (done >= 2 ? '<div class="rd-gobar"><span>All set.</span><span class="rd-go">Next: See the results →</span></div>' : '') + '</div>';
     }
     var tab = done >= 6 ? 'rules' : 'cards', body;
     if (tab === 'cards') {
