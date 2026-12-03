@@ -284,6 +284,9 @@ body:has(.as-front:not([hidden])) .as-tool__title-row { border-bottom: 0; paddin
 .as-cta--sm .as-cta__arrow { width: 24px; height: 24px; }
 .as-cta[aria-disabled="true"], .as-cta.is-off, .as-cta[aria-disabled="true"]:hover, .as-cta.is-off:hover { background: var(--muted); color: var(--muted-foreground); box-shadow: none; transform: none; cursor: not-allowed; } /* inactive until what it needs is filled in */
 .as-cta[aria-disabled="true"] .as-cta__arrow, .as-cta.is-off .as-cta__arrow { background: transparent; transform: none; }
+.as-cta--locked, .as-cta--locked:hover { background: var(--primary); cursor: not-allowed; } /* locked: a public page of a staff tool; same look, a lock instead of the arrow */
+.as-cta--locked:active, .as-cta--locked:hover .as-cta__arrow { transform: none; }
+.as-front__end .as-cta--locked, .as-front__end .as-cta--locked:hover { background: var(--brand-white); }
 
 /* Hero entrance: rises in once when it scrolls into view */
 .as-front--armed .as-front__intro > *, .as-front--armed .as-front__demo { opacity: 0; }
