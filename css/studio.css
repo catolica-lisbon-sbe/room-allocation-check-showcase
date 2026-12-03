@@ -81,8 +81,14 @@ body { margin: 0; font-family: var(--font-sans, "Barlow", "Segoe UI", system-ui,
 .as-tool__home:focus-visible { outline: 2px solid var(--header-foreground); outline-offset: 4px; }
 .as-tool__tag { align-self: center; display: inline-flex; align-items: center; height: 20px; padding: 0 8px; font-size: 12px; font-weight: 500; border-radius: var(--radius-none); border: 1px solid var(--header-foreground); box-sizing: border-box; }
 .as-tool__tag--beta { background: var(--header-foreground); color: var(--header); }
-.as-tool__actions { flex-wrap: wrap; justify-content: flex-end; } /* everything in this row is 32px tall (buttons, language switch, theme toggle, notice), so it lines up */
-.as-tool__notice { display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 var(--space-3); box-sizing: border-box; font-size: 13px; font-weight: 500; line-height: 18px; white-space: nowrap; border: 1px solid var(--header-foreground); border-radius: var(--radius-none); }
+.as-tool__actions { flex-wrap: wrap; justify-content: flex-end; } /* buttons, language switch and theme toggle are 32px tall, so they line up */
+.as-tool__notice { display: inline-flex; align-items: center; gap: 6px; margin-right: var(--space-2); line-height: 16px; white-space: nowrap; opacity: .85; } /* plain text like the breadcrumb, with a lock: a label, not a button */
+.as-tool__inner:has(> .as-tool__crumbbar) { display: flex; flex-wrap: wrap; align-items: center; column-gap: var(--space-4); } /* with a breadcrumb, the right-hand controls (notice, EN/PT, actions, theme) sit on the breadcrumb's line, on the right; the logo is alone on top. CSS only, the markup is the same. */
+.as-tool__inner:has(> .as-tool__crumbbar) > .as-tool__top { display: contents; }
+.as-tool__inner:has(> .as-tool__crumbbar) > .as-tool__top > :first-child { margin-bottom: var(--space-6); }
+.as-tool__inner:has(> .as-tool__crumbbar) > :not(.as-tool__top):not(.as-tool__crumbbar) { flex: 0 0 100%; }
+.as-tool__inner:has(> .as-tool__crumbbar) > .as-tool__crumbbar { flex: 1 1 auto; min-width: 0; order: 1; }
+.as-tool__inner:has(> .as-tool__crumbbar) .as-tool__actions { order: 2; margin: var(--space-4) 0 0 auto; }
 .as-tool__desc { margin: var(--space-3) 0 0; font-size: 14px; line-height: 20px; max-width: 640px; }
 
 /* FileDrop: Field-style edges and radius (4px) */
@@ -193,7 +199,6 @@ body { margin: 0; font-family: var(--font-sans, "Barlow", "Segoe UI", system-ui,
 :root .as-btn--link { text-transform: none; letter-spacing: 0; font-family: inherit; font-size: 13px; }
 [data-theme="dark"] .as-pagehead, [data-theme="dark"] .as-tool { border-bottom: 1px solid var(--border); }
 [data-theme="dark"] .as-pagehead__row, [data-theme="dark"] .as-tool__title-row { border-bottom-color: var(--border); }
-[data-theme="dark"] .as-tool__notice { border-color: var(--border); }
 [data-theme="dark"] .as-linkcard, [data-theme="dark"] .as-stat, [data-theme="dark"] .as-card, [data-theme="dark"] .sc-card { box-shadow: none; }
 [data-theme="dark"] .as-linkcard:hover { box-shadow: none; border-color: rgba(237,237,236,0.28); background: var(--popover); }
 [data-theme="dark"] .as-hero--light { background: radial-gradient(60% 90% at 85% 15%, rgba(62,152,255,0.20), rgba(62,152,255,0) 70%), var(--background); }
