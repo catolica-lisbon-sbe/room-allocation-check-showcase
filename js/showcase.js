@@ -28,13 +28,15 @@
   });
 
   /* ---------- Demo (DemoPlayer): the check on sample data ---------- */
+  // The demo follows the page's own steps (the step list on #check and #results): same numbers, same words.
+  var STAGES = ['Add your files', 'Check the results'];
   var STEPS = [
-    { caption: 'Add the clean Fenix file', target: '[data-t="enrol"]' },
-    { caption: 'Get the timetable: every box turns green', target: '[data-t="bullet"] .rd-btn' },
-    { caption: 'Click Next: Check the results', target: '.rd-go' },
-    { caption: 'Click Overbooked to see the problems', target: '.rd-tile.over', duration: 3200 },
-    { caption: 'Pick a free room of the right size', target: '.rd-chip', duration: 3400 },
-    { caption: 'Change the rules if you need to', target: '[data-t="rules"]', duration: 3400 }
+    { stage: 0, caption: 'Add the clean Fenix file', target: '[data-t="enrol"]' },
+    { stage: 0, caption: 'Get the timetable: every box turns green', target: '[data-t="bullet"] .rd-btn' },
+    { stage: 0, caption: 'Click Next: Check the results', target: '.rd-go' },
+    { stage: 1, caption: 'Click Overbooked to see the problems', target: '.rd-tile.over', duration: 3200 },
+    { stage: 1, caption: 'Pick a free room of the right size', target: '.rd-chip', duration: 3400 },
+    { stage: 1, caption: 'Change the rules if you need to', target: '[data-t="rules"]', duration: 3400 }
   ];
   function screen(done) {
     // Drawn like the real page: the three file boxes (green when ready), then the results page.
@@ -76,16 +78,30 @@
   var demo = document.getElementById('front-demo');
   if (demo) {
     var sc = demo.querySelector('.as-demo__screen'), bodyEl = demo.querySelector('.as-demo__body'), ptr = demo.querySelector('.as-demo__pointer');
-    var cap = document.getElementById('demo-cap'), capN = demo.querySelector('.as-demo__n'), dots = demo.querySelector('.as-demo__dots'), play = demo.querySelector('.as-demo__play');
+    var cap = document.getElementById('demo-cap'), capT = document.getElementById('demo-stage'), capN = demo.querySelector('.as-demo__n');
+    var stagesEl = demo.querySelector('.as-demo__stages'), play = demo.querySelector('.as-demo__toggle');
     var cur = 0, paused = reduce, visible = false, started = false, t1 = 0, t2 = 0;
-    STEPS.forEach(function (s, i) {
-      var b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-label', 'Step ' + (i + 1) + ': ' + s.caption);
-      b.addEventListener('click', function () { setPaused(true); go(i); }); dots.appendChild(b);
+    // One progress bar per step of the page, its demo actions as segments, with "1 · Add your files" under it.
+    var stageEls = STAGES.map(function (t, k) {
+      var el = document.createElement('div'); el.className = 'as-demo__stage';
+      el.innerHTML = '<div class="as-demo__dots"></div><span class="as-demo__stage-t">' + (k + 1) + '<span class="as-demo__stage-l"> · ' + t + '</span></span>';
+      stagesEl.appendChild(el); return el;
     });
+    var dots = { children: [] };
+    STEPS.forEach(function (s, i) {
+      var b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-label', STAGES[s.stage] + ': ' + s.caption);
+      b.addEventListener('click', function () { setPaused(true); go(i); });
+      stageEls[s.stage].querySelector('.as-demo__dots').appendChild(b); dots.children.push(b);
+    });
+    caption(0);
+    function caption(i) {
+      var k = STEPS[i].stage; capN.textContent = k + 1; capT.textContent = STAGES[k]; cap.textContent = STEPS[i].caption;
+      stageEls.forEach(function (el, j) { el.classList.toggle('is-current', j === k); });
+    }
     function draw(done) { bodyEl.innerHTML = screen(done); }
     function go(i) {
       cur = i; started = true; demo.classList.add('is-started'); clearTimeout(t1); clearTimeout(t2);
-      capN.textContent = i + 1; cap.textContent = STEPS[i].caption;
+      caption(i);
       [].forEach.call(dots.children, function (b, j) {
         b.className = j < i ? 'is-done' : ''; b.style.setProperty('--dur', (STEPS[j].duration || 3000) + 'ms');
         b.removeAttribute('aria-current'); if (j === i) { void b.offsetWidth; b.className = 'is-on'; b.setAttribute('aria-current', 'step'); }
@@ -101,7 +117,7 @@
     }
     function setPaused(p) {
       paused = p; demo.classList.toggle('is-paused', p); play.setAttribute('aria-pressed', String(p));
-      play.querySelector('span').textContent = p ? 'Play' : 'Pause';
+      play.setAttribute('aria-label', p ? 'Play demo' : 'Pause demo'); play.title = p ? 'Play demo' : 'Pause demo';
       play.querySelector('.i-pause').style.display = p ? 'none' : ''; play.querySelector('.i-play').style.display = p ? '' : 'none';
       clearTimeout(t2); if (!p && visible) t2 = setTimeout(function () { go((cur + 1) % STEPS.length); }, 1200);
     }
@@ -110,7 +126,7 @@
       clearTimeout(t1); clearTimeout(t2); cur = 0;
       if (reduce) { go(4); return; }
       started = false; demo.classList.remove('is-started'); setPaused(false);
-      capN.textContent = 1; cap.textContent = STEPS[0].caption;
+      caption(0);
       [].forEach.call(dots.children, function (b) { b.className = ''; b.removeAttribute('aria-current'); });
       draw(0);
     };

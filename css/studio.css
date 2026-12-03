@@ -407,9 +407,15 @@ body:has(.as-front:not([hidden])) .as-tool__title-row { border-bottom: 0; paddin
 /* DemoPlayer: a looping demo on sample data, in a small app frame with a header bar, a pointer, a caption and step dots */
 .as-demo__tools { display: flex; align-items: center; margin-bottom: 10px; }
 .as-demo__label { color: var(--muted-foreground); }
-.as-demo__play { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--background); font: inherit; font-size: 13px; color: var(--foreground); cursor: pointer; }
-.as-demo__play:focus-visible, .as-demo__dots button:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+.as-demo__dots button:focus-visible, .as-demo__toggle:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+.as-demo__frame { position: relative; } /* the screen, with the play / pause control over it */
 .as-demo__screen { position: relative; overflow: hidden; border: 1px solid var(--border); border-radius: var(--radius-lg); background: var(--background); box-shadow: var(--shadow-popover); }
+.as-demo__toggle { position: absolute; inset: 0; z-index: 4; display: flex; align-items: center; justify-content: center; padding: 0; border: 0; border-radius: var(--radius-lg); background: transparent; color: var(--primary-foreground); cursor: pointer; transition: background var(--motion-fast, 150ms) ease; } /* covers the screen: a click anywhere plays or pauses */
+.as-demo__toggle-i { position: absolute; right: 14px; bottom: 14px; display: flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 50%; background: var(--primary); box-shadow: var(--shadow-popover); opacity: .9; transition: transform var(--motion-pop, 200ms) var(--ease-spring, ease), opacity 150ms ease; }
+.as-demo__toggle-svg { fill: currentColor; stroke: none; }
+.as-demo__toggle:hover .as-demo__toggle-i { opacity: 1; transform: scale(1.06); }
+.as-demo.is-paused .as-demo__toggle { background: color-mix(in srgb, var(--background) 40%, transparent); } .as-demo.is-paused .as-demo__toggle-i { right: auto; bottom: auto; width: 64px; height: 64px; opacity: 1; } /* paused: dimmed screen, big play in the middle */
+.as-demo.is-paused .as-demo__toggle-svg { margin-left: 3px; }
 .as-demo__bar { display: flex; align-items: center; gap: 8px; padding: 8px 12px; background: var(--header); color: var(--header-foreground); font-size: 12px; font-weight: 700; }
 .as-demo__bar i { width: 8px; height: 8px; border-radius: 50%; background: currentColor; opacity: .4; }
 .as-demo__body { padding: 14px; }
@@ -421,11 +427,17 @@ body:has(.as-front:not([hidden])) .as-tool__title-row { border-bottom: 0; paddin
 @keyframes as-demo-tap { from { opacity: 1; transform: scale(.3); } to { opacity: 0; transform: scale(1.4); } }
 .as-demo__caption { display: flex; align-items: center; gap: 10px; margin: 12px 0 0; min-height: 22px; font-size: 14px; line-height: 20px; color: var(--foreground); }
 .as-demo__n { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; border-radius: 50%; background: var(--primary); color: var(--primary-foreground); font-size: 12px; font-weight: 700; }
-.as-demo__foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 10px; } /* under the demo: step dots left, Pause / Play right */
+.as-demo__foot { margin-top: 12px; } /* under the demo: one progress bar per tool step, its demo steps as segments */
+.as-demo__cap { display: flex; flex-direction: column; gap: 2px; min-width: 0; } .as-demo__cap-d { font-size: 13px; line-height: 18px; color: var(--muted-foreground); }
+.as-demo--stages .as-demo__caption { align-items: flex-start; } .as-demo--stages .as-demo__n { margin-top: 0; }
+.as-demo__stages { display: flex; gap: 10px; } .as-demo__stage { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 6px; }
+.as-demo__stage .as-demo__dots { gap: 3px; } .as-demo__stage .as-demo__dots button { flex: 1 1 0; width: auto; }
+.as-demo__stage-t { font-size: 12px; line-height: 16px; color: var(--muted-foreground); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .as-demo__stage.is-current .as-demo__stage-t { color: var(--foreground); font-weight: 600; }
+@media (max-width: 640px) { .as-demo__stage:not(.is-current) .as-demo__stage-l { display: none; } .as-demo__stage.is-current { flex-grow: 2; } } /* phone: only the current step keeps its name */
 .as-demo__dots { display: flex; gap: 6px; }
 .as-demo__dots button { position: relative; overflow: hidden; width: 28px; height: 4px; padding: 0; border: 0; border-radius: 2px; background: var(--border); cursor: pointer; }
 .as-demo__dots button.is-done { background: var(--primary); }
 .as-demo__dots button.is-on::after { content: ""; position: absolute; inset: 0; background: var(--primary); transform-origin: left; animation: as-demo-fill var(--dur, 3000ms) linear forwards; }
 .as-demo.is-paused .as-demo__dots button.is-on::after { animation: none; transform: none; }
 @keyframes as-demo-fill { from { transform: scaleX(0); } }
-@media (prefers-reduced-motion: reduce) { .as-demo__dots button.is-on::after { animation: none; } .as-demo__pointer { display: none; } }
+@media (prefers-reduced-motion: reduce) { .as-demo__dots button.is-on::after { animation: none; } .as-demo__pointer { display: none; } .as-demo__toggle, .as-demo__toggle-i { transition: none; } }
