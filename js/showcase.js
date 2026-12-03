@@ -31,7 +31,7 @@
   var STEPS = [
     { caption: 'Add the clean Fenix file', target: '[data-t="enrol"]' },
     { caption: 'Get the timetable: every box turns green', target: '[data-t="bullet"] .rd-btn' },
-    { caption: 'Click Next: See the results', target: '.rd-go' },
+    { caption: 'Click Next: Check the results', target: '.rd-go' },
     { caption: 'Click Overbooked to see the problems', target: '.rd-tile.over', duration: 3200 },
     { caption: 'Pick a free room of the right size', target: '.rd-chip', duration: 3400 },
     { caption: 'Change the rules if you need to', target: '[data-t="rules"]', duration: 3400 }
@@ -43,11 +43,11 @@
         return '<div class="rd-file' + (on ? ' is-on' : '') + '"' + (t ? ' data-t="' + t + '"' : '') + '><i class="rd-ico"></i><b>' + title + '</b>' +
           (on ? '<span class="ok">' + ok + '</span>' : idle) + '</div>';
       };
-      return '<div class="rd-page"><p class="rd-h">Your files</p><div class="rd-files">' +
+      return '<div class="rd-page"><p class="rd-h">Add your files</p><div class="rd-files">' +
         box('enrol', done >= 1, 'Fenix enrolments', '<span class="rd-btn">Choose the clean file</span><span class="rd-mut">or drop it here</span>', 'Clean file · 1,204 sections') +
         box('bullet', done >= 2, 'Bullet timetable', '<span class="rd-btn">Get timetable from Bullet</span>', 'Semester 1 · 829 classes') +
         box('', true, 'Room capacity', '', 'Built in · 25 rooms') + '</div>' +
-        (done >= 2 ? '<div class="rd-gobar"><span>All set.</span><span class="rd-go">Next: See the results →</span></div>' : '') + '</div>';
+        (done >= 2 ? '<div class="rd-gobar"><span>All set.</span><span class="rd-go">Next: Check the results →</span></div>' : '') + '</div>';
     }
     var tab = done >= 6 ? 'rules' : 'cards', body;
     if (tab === 'cards') {

@@ -124,6 +124,24 @@ body { margin: 0; font-family: var(--font-sans, "Barlow", "Segoe UI", system-ui,
 .as-trust__title { font-weight: 600; font-size: 14px; line-height: 20px; }
 .as-trust__text { color: var(--muted-foreground); }
 
+/* Stepper: a vertical rail of StepCard's round blue numbers. The connector stops short of each number. */
+.as-stepper { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+.as-stepper__step { position: relative; padding-bottom: var(--space-6); }
+.as-stepper__step:last-child { padding-bottom: 0; }
+.as-stepper__step:not(:last-child)::after { content: ""; position: absolute; left: 14.5px; top: 38px; bottom: 6px; width: 3px; border-radius: 3px; background: var(--border); }
+.as-stepper__step.is-done:not(:last-child)::after { background: var(--primary); }
+.as-stepper__btn { display: flex; align-items: center; gap: var(--space-3); font: inherit; text-align: left; background: none; border: 0; padding: 0; color: inherit; }
+button.as-stepper__btn, a.as-stepper__btn { cursor: pointer; } a.as-stepper__btn { text-decoration: none; } /* a finished step may be a link back (plain HTML tools) */
+a.as-stepper__btn:hover .as-stepper__label { color: var(--primary-text); }
+button.as-stepper__btn:focus-visible, a.as-stepper__btn:focus-visible { outline: 2px solid var(--ring); outline-offset: 4px; }
+.as-stepper__num { flex: none; display: grid; place-items: center; width: 32px; height: 32px; border-radius: var(--radius-full); font-size: 14px; font-weight: 700; box-sizing: border-box; background: var(--background); border: 3px solid var(--border); color: var(--muted-foreground); }
+.is-done .as-stepper__num { background: var(--primary); border-color: var(--primary); color: var(--primary-foreground); }
+.is-current .as-stepper__num { background: var(--primary); border-color: var(--primary); color: var(--primary-foreground); box-shadow: 0 0 0 4px var(--accent); }
+.as-stepper__label { font-size: 14px; line-height: 20px; font-weight: 600; color: var(--muted-foreground); }
+.as-stepper__detail { display: block; font-size: 12px; line-height: 16px; font-weight: 400; color: var(--muted-foreground); } /* what was done in that step, e.g. 464 students · 4,357 classes */
+.is-current .as-stepper__label { color: var(--foreground); font-weight: 700; }
+.is-done .as-stepper__label { color: var(--foreground); }
+
 /* ---- Motion (shared values; the app's lib/motion.ts holds the same) ---- */
 :root {
   --font-sans: "Barlow", "Segoe UI", system-ui, sans-serif; /* tokens.json type.families */
@@ -142,6 +160,10 @@ body { margin: 0; font-family: var(--font-sans, "Barlow", "Segoe UI", system-ui,
 @keyframes as-fill-down { from { transform: scaleY(0); } to { transform: scaleY(1); } }
 @keyframes as-rule { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 @keyframes as-row-in { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: none; } }
+
+/* 2. Stepper: finished numbers pop into a check; the connector fills downward */
+.is-done .as-stepper__num .as-icon { animation: as-pop var(--motion-pop) var(--ease-spring) backwards; }
+.as-stepper__step.is-done:not(:last-child)::after { transform-origin: top; animation: as-fill-down var(--motion-pop) var(--ease-out) 150ms backwards; }
 
 /* 6. FileDrop: springs up on drag-over, icon lifts, the check draws on load */
 .as-drop { transition: border-color var(--motion-fast) var(--ease-out), background-color var(--motion-fast) var(--ease-out), transform var(--motion-base) var(--ease-spring); }
@@ -170,6 +192,12 @@ body { margin: 0; font-family: var(--font-sans, "Barlow", "Segoe UI", system-ui,
 .as-page__nav a.is-off:hover { text-decoration: none; }
 .as-page__nav a[hidden] { display: none; }
 .as-page__nav-r { display: inline-flex; align-items: center; gap: var(--space-4); margin-left: auto; }
+.as-page--steps { display: grid; grid-template-columns: 220px minmax(0, 1fr); column-gap: 40px; align-items: start; } /* ToolPage with steps: the step list on the left, the page on the right */
+.as-page--steps > * { grid-column: 2; min-width: 0; }
+.as-page--steps[hidden] { display: none; } /* the grid must not undo hidden: tool pages are shown one at a time */
+.as-page--steps > .as-page__steps { grid-column: 1; grid-row: 1 / span 30; position: sticky; top: var(--space-4); }
+.as-page__steps-count { margin: 0 0 var(--space-4); color: var(--muted-foreground); font-variant-numeric: tabular-nums; } /* Step 2 of 3 */
+@media (max-width: 900px) { .as-page--steps { grid-template-columns: minmax(0, 1fr); } .as-page--steps > * { grid-column: 1; } .as-page--steps > .as-page__steps { grid-row: auto; position: static; margin-bottom: var(--space-3); } .as-page__steps-count { display: none; } .as-page__steps .as-stepper { flex-direction: row; justify-content: space-between; } .as-page__steps .as-stepper__step { padding-bottom: 0; } .as-page__steps .as-stepper__step::after { display: none; } .as-page__steps .as-stepper__label { display: none; } }
 .as-panel { background: var(--background); color: var(--foreground); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: var(--space-4) 20px; margin: 0 0 var(--space-4); }
 .as-panel__title { margin: 0 0 var(--space-1); font-size: 20px; line-height: 28px; font-weight: 700; color: var(--foreground); }
 .as-panel__lead { margin: 0 0 var(--space-3); font-size: 15px; line-height: 22px; color: var(--foreground); }
@@ -188,7 +216,7 @@ body { margin: 0; font-family: var(--font-sans, "Barlow", "Segoe UI", system-ui,
 
 /* ---- Dark theme, after motion.dev: near-black grounds, hairlines, glow. Mono labels (after motion.dev) apply in both themes, so their rules use :root. Same radii as light: only colours change ---- */
 [data-theme="dark"] body { background: var(--background); }
-:root .as-hero__eyebrow, :root .as-section__kicker, :root .as-howto__kicker, :root .as-front__kicker, :root .as-front__need-t, :root .as-wf__h, :root .as-wf__rule, :root .as-demo__label,
+:root .as-hero__eyebrow, :root .as-page__steps-count, :root .as-section__kicker, :root .as-howto__kicker, :root .as-front__kicker, :root .as-front__need-t, :root .as-wf__h, :root .as-wf__rule, :root .as-demo__label,
 :root .as-crumbs, :root .as-tool__tag, :root .as-status, :root .as-sheet,
 :root .as-tt__tab, :root .as-tt__dayname, :root .as-term, :root .as-course__label, :root .as-exams__label, :root .sc-name, :root .sc-tabs span,
 :root .sc-table th, :root .as-avail__table thead th, :root .as-heat__table thead th,
