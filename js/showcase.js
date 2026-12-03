@@ -29,6 +29,9 @@
 
   /* ---------- Demo (DemoPlayer): the check on sample data ---------- */
   // The demo follows the page's own steps (the step list on #check and #results): same numbers, same words.
+  // Written in English here and shown in the language picked in the header (js/i18n.js).
+  var t = window.I18N ? I18N.t : function (s) { return s; };
+  var N = window.I18N ? I18N.num : function (n) { return n.toLocaleString('en'); };
   var STAGES = ['Add your files', 'Check the results'];
   var STEPS = [
     { stage: 0, caption: 'Add the clean Fenix file', target: '[data-t="enrol"]' },
@@ -45,11 +48,11 @@
         return '<div class="rd-file' + (on ? ' is-on' : '') + '"' + (t ? ' data-t="' + t + '"' : '') + '><i class="rd-ico"></i><b>' + title + '</b>' +
           (on ? '<span class="ok">' + ok + '</span>' : idle) + '</div>';
       };
-      return '<div class="rd-page"><p class="rd-h">Add your files</p><div class="rd-files">' +
-        box('enrol', done >= 1, 'Fenix enrolments', '<span class="rd-btn">Choose the clean file</span><span class="rd-mut">or drop it here</span>', 'Clean file · 1,204 sections') +
-        box('bullet', done >= 2, 'Bullet timetable', '<span class="rd-btn">Get timetable from Bullet</span>', 'Semester 1 · 829 classes') +
-        box('', true, 'Room capacity', '', 'Built in · 25 rooms') + '</div>' +
-        (done >= 2 ? '<div class="rd-gobar"><span>All set.</span><span class="rd-go">Next: Check the results →</span></div>' : '') + '</div>';
+      return '<div class="rd-page"><p class="rd-h">' + t('Add your files') + '</p><div class="rd-files">' +
+        box('enrol', done >= 1, t('Fenix enrolments'), '<span class="rd-btn">' + t('Choose the clean file') + '</span><span class="rd-mut">' + t('or drop it here') + '</span>', t('Clean file · {n} sections', { n: N(1204) })) +
+        box('bullet', done >= 2, t('Bullet timetable'), '<span class="rd-btn">' + t('Get timetable from Bullet') + '</span>', t('Semester 1 · {n} classes', { n: N(829) })) +
+        box('', true, t('Room capacity'), '', t('Built in · {n} rooms', { n: 25 })) + '</div>' +
+        (done >= 2 ? '<div class="rd-gobar"><span>' + t('All set.') + '</span><span class="rd-go">' + t('Next: Check the results') + ' →</span></div>' : '') + '</div>';
     }
     var tab = done >= 6 ? 'rules' : 'cards', body;
     if (tab === 'cards') {
@@ -59,20 +62,20 @@
           (pct ? '<span class="rd-bar"><i style="width:' + Math.min(100, pct) + '%"></i></span>' : '') +
           '<span class="rd-line">' + line + '</span></div><div>' + todo + '</div></div>';
       };
-      body = '<div class="rd-table"><div class="rd-tr rd-th"><span>Course</span><span>Room fit</span><span>What to do</span></div>' +
-        row('over', 'Corporate Finance', 'Classroom 527 · Mon 09:30', 'Overbooked', '<b>52</b> / 40 seats', 100, '12 students over · 130%',
-          '<span class="rd-mut">Free rooms</span><span class="rd-chip' + (done >= 5 ? ' is-on' : '') + '"><b>Classroom 513</b> 60 seats</span>') +
-        (done >= 4 ? '' : row('double', 'Marketing Management', 'Auditorium 521 · Tue 14:00', 'Double booking', '<b>59 + 31</b> / 138 seats', 0, 'Overlap in 6 weeks',
-          '<span class="rd-mut">No free room of the right size</span>')) +
-        '</div>' + (done >= 5 ? '<p class="rd-next">→ Move Corporate Finance to Classroom 513 in Bullet</p>' : '');
+      body = '<div class="rd-table"><div class="rd-tr rd-th"><span>' + t('Course') + '</span><span>' + t('Room fit') + '</span><span>' + t('What to do') + '</span></div>' +
+        row('over', 'Corporate Finance', 'Classroom 527 · ' + t('Mon') + ' 09:30', t('pill|Overbooked'), '<b>52</b> / ' + t('{n} seats', { n: 40 }), 100, t('{n} students over', { n: 12 }) + ' · 130%',
+          '<span class="rd-mut">' + t('Free rooms') + '</span><span class="rd-chip' + (done >= 5 ? ' is-on' : '') + '"><b>Classroom 513</b> ' + t('{n} seats', { n: 60 }) + '</span>') +
+        (done >= 4 ? '' : row('double', 'Marketing Management', 'Auditorium 521 · ' + t('Tue') + ' 14:00', t('pill|Double booking'), '<b>59 + 31</b> / ' + t('{n} seats', { n: 138 }), 0,
+          t('Overlap in {w}', { w: t('{n} weeks', { n: 6 }) }), '<span class="rd-mut">' + t('No free room of the right size') + '</span>')) +
+        '</div>' + (done >= 5 ? '<p class="rd-next">' + t('→ Move {c} to {r} in Bullet', { c: 'Corporate Finance', r: 'Classroom 513' }) + '</p>' : '');
     } else {
-      body = '<div class="rd-rules"><p class="rd-mut">The check runs again as soon as you change a rule.</p><p>Overbooked when enrolled students are more than <span class="rd-in">100</span> % of the seats</p>' +
-        '<p>Too big when enrolled students are fewer than <span class="rd-in">50</span> % of the seats</p></div>';
+      body = '<div class="rd-rules"><p class="rd-mut">' + t('The check runs again as soon as you change a rule.') + '</p><p>' + t('Overbooked when enrolled students are more than') + ' <span class="rd-in">100</span> ' + t('% of the seats') + '</p>' +
+        '<p>' + t('Too big when enrolled students are fewer than') + ' <span class="rd-in">50</span> ' + t('% of the seats') + '</p></div>';
     }
-    return '<div class="rd-page"><div class="rd-top"><p class="rd-h">Results</p></div>' +
-      '<div class="rd-tiles">' + [['over', 7, 'Overbooked'], ['big', 24, 'Too big'], ['double', 2, 'Double bookings'], ['ok', 96, 'OK']]
+    return '<div class="rd-page"><div class="rd-top"><p class="rd-h">' + t('Results') + '</p></div>' +
+      '<div class="rd-tiles">' + [['over', 7, t('tile|Overbooked')], ['big', 24, t('tile|Too big')], ['double', 2, t('Double bookings')], ['ok', 96, t('OK')]]
         .map(function (t) { return '<div class="rd-tile ' + t[0] + (done >= 4 && t[0] === 'over' ? ' is-sel' : '') + '"><span>' + t[2] + '</span><b>' + t[1] + '</b></div>'; }).join('') + '</div>' +
-      '<div class="rd-tabs"><span' + (tab === 'cards' ? ' class="on"' : '') + '>Problems (33)</span><span>All classes (Excel view)</span><span>Not checked</span><span data-t="rules"' + (tab === 'rules' ? ' class="on"' : '') + '>Rules</span></div>' +
+      '<div class="rd-tabs"><span' + (tab === 'cards' ? ' class="on"' : '') + '>' + t('Problems ({n})', { n: 33 }) + '</span><span>' + t('All classes (Excel view)') + '</span><span>' + t('Not checked') + '</span><span data-t="rules"' + (tab === 'rules' ? ' class="on"' : '') + '>' + t('Rules') + '</span></div>' +
       body + '</div>';
   }
   var demo = document.getElementById('front-demo');
@@ -82,23 +85,33 @@
     var stagesEl = demo.querySelector('.as-demo__stages'), play = demo.querySelector('.as-demo__toggle');
     var cur = 0, paused = reduce, visible = false, started = false, t1 = 0, t2 = 0;
     // One progress bar per step of the page, its demo actions as segments, with "1 · Add your files" under it.
-    var stageEls = STAGES.map(function (t, k) {
+    var stageEls = STAGES.map(function (s, k) {
       var el = document.createElement('div'); el.className = 'as-demo__stage';
-      el.innerHTML = '<div class="as-demo__dots"></div><span class="as-demo__stage-t">' + (k + 1) + '<span class="as-demo__stage-l"> · ' + t + '</span></span>';
+      el.innerHTML = '<div class="as-demo__dots"></div><span class="as-demo__stage-t">' + (k + 1) + '<span class="as-demo__stage-l"></span></span>';
       stagesEl.appendChild(el); return el;
     });
     var dots = { children: [] };
     STEPS.forEach(function (s, i) {
-      var b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-label', STAGES[s.stage] + ': ' + s.caption);
+      var b = document.createElement('button'); b.type = 'button';
       b.addEventListener('click', function () { setPaused(true); go(i); });
       stageEls[s.stage].querySelector('.as-demo__dots').appendChild(b); dots.children.push(b);
     });
+    // The words of the player, in the language picked (again after each switch).
+    function labels() {
+      stageEls.forEach(function (el, k) { el.querySelector('.as-demo__stage-l').textContent = ' · ' + t(STAGES[k]); });
+      STEPS.forEach(function (s, i) { dots.children[i].setAttribute('aria-label', t(STAGES[s.stage]) + ': ' + t(s.caption)); });
+      var p = demo.classList.contains('is-paused');
+      play.setAttribute('aria-label', t(p ? 'Play demo' : 'Pause demo')); play.title = t(p ? 'Play demo' : 'Pause demo');
+    }
+    labels();
     caption(0);
+    if (window.I18N) I18N.on(function () { labels(); caption(cur); bodyEl.innerHTML = screen(shown); });
     function caption(i) {
-      var k = STEPS[i].stage; capN.textContent = k + 1; capT.textContent = STAGES[k]; cap.textContent = STEPS[i].caption;
+      var k = STEPS[i].stage; capN.textContent = k + 1; capT.textContent = t(STAGES[k]); cap.textContent = t(STEPS[i].caption);
       stageEls.forEach(function (el, j) { el.classList.toggle('is-current', j === k); });
     }
-    function draw(done) { bodyEl.innerHTML = screen(done); }
+    var shown = 0;   // the screen drawn now (redrawn as it is after a language switch)
+    function draw(done) { shown = done; bodyEl.innerHTML = screen(done); }
     function go(i) {
       cur = i; started = true; demo.classList.add('is-started'); clearTimeout(t1); clearTimeout(t2);
       caption(i);
@@ -117,7 +130,7 @@
     }
     function setPaused(p) {
       paused = p; demo.classList.toggle('is-paused', p); play.setAttribute('aria-pressed', String(p));
-      play.setAttribute('aria-label', p ? 'Play demo' : 'Pause demo'); play.title = p ? 'Play demo' : 'Pause demo';
+      play.setAttribute('aria-label', t(p ? 'Play demo' : 'Pause demo')); play.title = t(p ? 'Play demo' : 'Pause demo');
       play.querySelector('.i-pause').style.display = p ? 'none' : ''; play.querySelector('.i-play').style.display = p ? '' : 'none';
       clearTimeout(t2); if (!p && visible) t2 = setTimeout(function () { go((cur + 1) % STEPS.length); }, 1200);
     }

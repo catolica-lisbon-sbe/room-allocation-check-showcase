@@ -16,8 +16,9 @@
   function paint(swap) {
     if (!btn) return;
     const next = current() === 'dark' ? 'light' : 'dark';
-    btn.setAttribute('aria-label', next === 'dark' ? 'Switch to dark theme' : 'Switch to light theme');
-    btn.title = (next === 'dark' ? 'Dark theme' : 'Light theme') + ' (D)';
+    const t = window.I18N ? I18N.t : s => s;   // EN / PT (js/i18n.js)
+    btn.setAttribute('aria-label', t(next === 'dark' ? 'Switch to dark theme' : 'Switch to light theme'));
+    btn.title = t(next === 'dark' ? 'Dark theme' : 'Light theme') + ' (D)';
     const icon = btn.querySelector('.as-theme__icon');
     icon.innerHTML = '<svg class="as-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + ICON[next === 'dark' ? 'moon' : 'sun'] + '</svg>';
     if (swap) { icon.classList.remove('is-swapping'); void icon.offsetWidth; icon.classList.add('is-swapping'); }
@@ -31,6 +32,7 @@
 
   if (!root.getAttribute('data-theme')) root.setAttribute('data-theme', current());
   paint(false);
+  if (window.I18N) I18N.on(() => paint(false));
   if (btn) btn.addEventListener('click', toggle);
   document.addEventListener('keydown', e => {
     if ((e.key !== 'd' && e.key !== 'D') || e.ctrlKey || e.metaKey || e.altKey || e.defaultPrevented) return;
