@@ -318,6 +318,8 @@ button.as-stepper__btn:focus-visible, a.as-stepper__btn:focus-visible { outline:
 .as-credit__brand { display: inline-flex; align-items: center; gap: 6px; color: var(--foreground); text-decoration: none; }
 .as-credit__name { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; }   /* AUTOMATION STUDIO, in caps in every tool, a step smaller than the line (caps look bigger) */
 a.as-credit__brand:hover .as-credit__name { text-decoration: underline; text-underline-offset: 3px; }
+.as-credit__mail { color: inherit; text-decoration: none; }   /* the Studio's contact address, quiet like the rest of the line */
+.as-credit__mail:hover { color: var(--foreground); text-decoration: underline; text-underline-offset: 3px; }
 
 /* ConfirmDialog: the Studio's alert dialog (native <dialog>, so plain-HTML tools use the same classes). The action names the result, never "OK"; Cancel is focused first. */
 .as-confirm { width: min(440px, calc(100vw - 32px)); max-width: none; padding: 24px; border: 1px solid var(--border); border-radius: var(--radius-lg); background: var(--popover); color: var(--popover-foreground); box-shadow: var(--shadow-popover); }
