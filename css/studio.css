@@ -360,6 +360,16 @@ body:has(.as-front:not([hidden])) .as-tool__title-row { border-bottom: 0; paddin
 
 /* Closing start panel, on the header colour, with the start button in white */
 .as-front__end { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px 32px; padding: 32px; border-radius: var(--radius-lg); background: var(--header); color: var(--header-foreground); }
+.as-done { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px 32px; margin: var(--space-4) 0 var(--space-2); padding: 28px 32px; border-radius: var(--radius-lg); background: var(--header); color: var(--header-foreground); } /* DoneBand: the end of the process, the same blue band as the front page's closing panel */
+[data-theme="dark"] .as-front__end, [data-theme="dark"] .as-done { border: 1px solid var(--border); box-shadow: inset 0 4px 0 var(--brand-blue); } /* dark: the header is near black, so the band gets an edge and the header's blue line */
+.as-done__text { min-width: 0; flex: 1 1 360px; }
+.as-done__t { display: flex; align-items: center; gap: 12px; margin: 0; font-size: 26px; line-height: 32px; font-weight: 700; color: inherit; }
+.as-done__t .as-prompt { color: inherit; } /* the >_ mark in the band's white, also without React */
+.as-done__saved { margin: 8px 0 0; max-width: 620px; font-size: 17px; line-height: 24px; text-wrap: pretty; } .as-done__saved b { font-weight: 700; font-variant-numeric: tabular-nums; }
+.as-done__basis { margin: 4px 0 0; font-size: 12px; line-height: 16px; opacity: .8; } /* how the by-hand time is worked out: always say it */
+.as-done__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.as-done .as-cta { background: var(--brand-white); color: var(--brand-blue); box-shadow: none; border: 0; font: inherit; font-size: 17px; font-weight: 700; cursor: pointer; } .as-done .as-cta:hover { background: var(--brand-white); } .as-done .as-cta__arrow { background: color-mix(in srgb, var(--brand-blue) 10%, transparent); }
+@media (max-width: 640px) { .as-done { padding: 24px 20px; } .as-done__actions { width: 100%; } .as-done .as-cta { width: 100%; justify-content: space-between; } }
 .as-front__end-t { margin: 0; font-size: 26px; line-height: 32px; font-weight: 700; color: inherit; }
 .as-front__end .as-cta { background: var(--brand-white); color: var(--brand-blue); box-shadow: none; }
 .as-front__end .as-cta:hover { background: var(--brand-white); }
