@@ -16,7 +16,6 @@
     'Language': 'Idioma',
     'Room Allocation Check: front page': 'Room Allocation Check: página inicial',
     'Breadcrumb': 'Localização',
-    'Academic Planning': 'Planeamento Académico',
     'Switch to dark theme': 'Mudar para o tema escuro',
     'Switch to light theme': 'Mudar para o tema claro',
     'Dark theme': 'Tema escuro',
