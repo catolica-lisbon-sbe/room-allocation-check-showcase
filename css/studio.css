@@ -353,8 +353,13 @@ body:has(.as-front:not([hidden])) .as-tool__title-row { border-bottom: 0; paddin
   .as-cta, .as-cta__arrow, .as-front__dock { transition: none; }
 }
 
-/* ToolFront GDPR notes: the same tiles as the workflow (title, mono tag, one line), three across, one column on phones */
-.as-gdpr { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); margin-top: 20px; }
+/* ToolFront GDPR notes: a plain list, no headline. One row per point: a primary square, the title with its mono tag, one line under it; hairlines between rows */
+.as-gdpr { display: block; max-width: 880px; margin-top: 8px; border-top: 1px solid var(--border); }
+.as-gdpr .as-wf__node { padding: 14px 0 14px 26px; border: 0; border-bottom: 1px solid var(--border); border-radius: 0; background: none; }
+.as-gdpr .as-wf__node::before { content: ""; position: absolute; left: 4px; top: 21px; width: 8px; height: 8px; background: var(--primary); }
+.as-gdpr .as-wf__top { justify-content: flex-start; gap: 10px; }
+.as-gdpr .as-wf__node b { font-size: 15px; line-height: 22px; }
+.as-gdpr .as-wf__node p { margin-top: 2px; font-size: 14px; line-height: 20px; }
 
 /* DemoPlayer: a looping demo on sample data, in a small app frame with a header bar, a pointer, a caption and step dots */
 .as-demo__tools { display: flex; align-items: center; margin-bottom: 10px; }
