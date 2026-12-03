@@ -11,7 +11,7 @@
   <script>try{var t=localStorage.getItem('studio-theme');if(!t&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)t='dark';document.documentElement.setAttribute('data-theme',t||'light');}catch(e){document.documentElement.setAttribute('data-theme','light');}</script>
   <!-- Automation Studio design system: tokens and shared tool parts (copied, never edited here), then the app's own styles. -->
   <link rel="stylesheet" href="css/tokens.css?v=20261203h">
-  <link rel="stylesheet" href="css/studio.css?v=20261203h">
+  <link rel="stylesheet" href="css/studio.css?v=20261204a">
   <link rel="stylesheet" href="css/styles.css?v=20261203h">
 </head>
 <body>
@@ -127,6 +127,44 @@
   </div>
 
   <footer class="as-credit">
+  <!-- Tracinho, the Studio mascot (design system Tracinho, crawl), crawls on the footer's top line. Decorative. -->
+  <span class="as-trc-track" aria-hidden="true"><span class="as-trc-walker" style="--trc-w:44px"><svg xmlns="http://www.w3.org/2000/svg" class="as-trc" width="44" height="22" viewBox="8 12 48 24" focusable="false"><defs><filter id="as-trc-f-end" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="0.048" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="2.4"/></filter><filter id="as-trc-f-endb" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="0.08" numOctaves="1" seed="5"/><feDisplacementMap in="SourceGraphic" scale="4.5"/></filter></defs><g class="as-trc__crawl" filter="url(#as-trc-f-end)"><rect class="as-trc__body" x="13.6" y="17.6" width="39.6" height="14.4" filter="url(#as-trc-f-endb)"/><g class="as-trc__ink"><rect class="as-trc__outline" x="11" y="15" width="40" height="14.8"/><g class="as-trc__leg as-trc__leg--a"><path d="M18.7 29.8c-1.2 1.6 1 3.2-.5 5.2M16.4 35.2c1 .4 2.1.1 3-.4"/><path class="as-trc__ghost" d="M20.2 30c.5 1.9-1.2 3-.2 4.9"/></g><g class="as-trc__leg as-trc__leg--b"><path d="M44.8 29.8c1.2 1.6-1 3.2.5 5.2M44.3 35.1c1 .4 2.1.3 3-.2"/><path class="as-trc__ghost" d="M43.2 30c-.5 1.9 1.2 3 .2 4.9"/></g><g class="as-trc__look"><g class="as-trc__eyes"><circle class="as-trc__dot" cx="27.6" cy="21.6" r="3.4"/><circle class="as-trc__dot" cx="37.4" cy="21.6" r="3.4"/></g></g><path class="as-trc__pop as-trc__pop--r" d="M52.5 13.5l3.5-4M54.5 16.5l4.5-1.5"/><path class="as-trc__pop as-trc__pop--l" d="M9.5 13.5l-3.5-4M7.5 16.5l-4.5-1.5"/></g></g></svg></span></span>
+  <script>/* Tracinho drops onto the footer line from the top of the screen once the page is scrolled halfway: trcFall, copied from the design system bundle */
+  (function () {
+    function trcFall(track) {
+      var walker = track.querySelector('.as-trc-walker'), line = track.parentElement, done = false, timer = 0;
+      var off = function () { window.removeEventListener('scroll', on); clearTimeout(timer); };
+      var land = function () {
+        if (done) return; done = true; off();
+        walker.style.transition = ''; walker.style.setProperty('--trc-fall', '0px');
+        track.classList.remove('is-dropping'); track.classList.add('is-landed');
+      };
+      var drop = function () {   /* halfway down the page he drops in from the top of the screen: a real fall, not tied to the scroll */
+        off();
+        var d = line.getBoundingClientRect().top;   /* from the top of the screen down to his line */
+        if (d < 4) return land();
+        var t = Math.min(4.2, Math.max(1.6, Math.sqrt(2 * d / 300)));   /* a slow, floaty gravity */
+        walker.style.transition = 'none'; walker.style.setProperty('--trc-fall', -d + 'px'); void walker.offsetWidth;
+        track.classList.add('is-dropping');
+        walker.style.transition = 'transform ' + t + 's cubic-bezier(.5, 0, 1, .6)';
+        walker.style.setProperty('--trc-fall', '0px');
+        timer = setTimeout(land, t * 1000 + 40);
+      };
+      var on = function () {
+        var max = document.documentElement.scrollHeight - window.innerHeight;
+        if ((max <= 24 || window.scrollY / max >= 0.5) && line.getBoundingClientRect().top <= window.innerHeight) drop();   /* halfway down, and once his line is on screen, so the fall is never longer than the screen */
+      };
+      if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) { land(); return off; }
+      window.addEventListener('scroll', on, { passive: true });
+      if (document.documentElement.scrollHeight <= window.innerHeight + 24) timer = setTimeout(drop, 1200);   /* nothing to scroll: he drops anyway */
+      else on();
+      return off;
+    }
+
+
+    var t = document.currentScript.previousElementSibling;
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { trcFall(t); }); else trcFall(t);
+  })();</script>
     <p class="as-credit__line"><span>Brought to you by</span> <span class="as-credit__brand"><svg class="as-prompt" id="credit-mark" width="17" height="14" viewBox="0 0 132 107.3" aria-hidden="true"><g class="as-prompt__arrow"><path fill="currentColor" transform="scale(0.5)" d="M26.8 0L0 26.8L80.6 107.3L0 187.9L26.8 214.6L134.1 107.3Z"/></g><rect class="as-prompt__cursor" fill="currentColor" x="77" y="88.3" width="55" height="19"/></svg><span class="as-credit__name">Automation Studio</span></span> <span class="as-credit__year">&copy; 2026</span></p>
   </footer>
 
