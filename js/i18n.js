@@ -1,7 +1,7 @@
 /* EN / PT switch (the design system's language switch in the ToolHeader). English is written in the page and
    the code; this file holds the Portuguese (pt-PT) for the header, the front page and the footer, and
-   js/i18n-app.js adds the rest (files and results). The choice is remembered as "studio-lang", like
-   "studio-theme"; ?lang=pt or ?lang=en in the address wins. Switching keeps the loaded files.
+   js/i18n-app.js adds the rest (files and results). The page always opens in English (owner, 04/12/2026); ?lang=pt in
+   the address opens it in Portuguese. The choice is not remembered. Switching keeps the loaded files.
    - I18N.t('English text {n}', { n: 3 }): the text in the current language. A key "context|English" is used when
      the same English needs two Portuguese forms; English shows the part after "|".
    - Plain page text is translated where it is; an element with data-i18n="key" swaps its whole inner HTML
@@ -9,7 +9,7 @@
    - I18N.on(fn): fn runs after each switch, so the scripts redraw what they wrote. */
 (function () {
   'use strict';
-  var KEY = 'studio-lang';
+  try { localStorage.removeItem('studio-lang'); } catch (e) { /* the old saved choice, from before 04/12/2026 */ }
   var PT = {
     /* Header and footer */
     'Staff only': 'Só staff',
@@ -141,11 +141,8 @@
     'you-decide': '<b>A decisão é sua:</b> corrija primeiro as aulas sobrelotadas, no Bullet.'
   };
 
-  var lang = 'en';
-  try {
-    var q = /[?&]lang=(en|pt)\b/i.exec(location.search);
-    lang = q ? q[1].toLowerCase() : (localStorage.getItem(KEY) === 'pt' ? 'pt' : 'en');
-  } catch (e) { /* storage blocked: English */ }
+  var q = /[?&]lang=(en|pt)\b/i.exec(location.search);
+  var lang = q ? q[1].toLowerCase() : 'en'; /* always English first */
 
   var norm = function (s) { return String(s).replace(/\s+/g, ' ').trim(); };
   function t(en, vars) {
@@ -198,7 +195,6 @@
   function set(l) {
     if (l === lang) return;
     lang = l;
-    try { localStorage.setItem(KEY, l); } catch (e) { /* private mode: still switches */ }
     paint();
     listeners.forEach(function (fn) { try { fn(l); } catch (e) { console.error(e); } });
   }
