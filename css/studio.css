@@ -287,6 +287,7 @@ button.as-stepper__btn:focus-visible, a.as-stepper__btn:focus-visible { outline:
 .as-trc-walker { position: absolute; left: 0; bottom: -1px; width: var(--trc-w, 44px); pointer-events: auto; transform: translateY(var(--trc-fall, 0px)); }
 .as-trc-track:not(.is-dropping):not(.is-landed) .as-trc-walker { visibility: hidden; } /* hidden until he drops in */
 .as-trc-walker .as-trc { display: block; width: 100%; height: auto; transform-origin: 50% 100%; }
+@media (max-width: 640px) { .as-trc-walker { --trc-w: 34px !important; } }   /* a bit smaller on phones (beats the inline --trc-w) */
 .as-trc-track.is-dropping .as-trc__leg { animation: as-trc-step .14s linear infinite alternate; } /* falling: legs flail, body wobbles */
 .as-trc-track.is-dropping .as-trc__crawl { animation: as-trc-wobble .3s ease-in-out infinite alternate; }
 .as-trc-track.is-landed .as-trc-walker { animation: as-trc-crawl var(--trc-lap, 30s) linear 1s infinite; }
