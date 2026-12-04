@@ -278,6 +278,7 @@ button.as-stepper__btn:focus-visible, a.as-stepper__btn:focus-visible { outline:
 .as-trc__ink .as-trc__dot { fill: var(--trc-ink); stroke: none; }
 .as-trc__ink .as-trc__outline, .as-trc__leg path:first-child { stroke-width: 2.4; } /* the reference sketch's thick pen */
 .as-trc__ink .as-trc__ghost { stroke-width: 1.1; opacity: .7; } /* a second, fainter pencil line on each leg */
+[data-theme="dark"] .as-trc { --trc-ink: #ffffff; } [data-theme="dark"] .as-trc__ink .as-trc__dot { fill: #131313; }   /* dark: white outline and legs so he still reads on the dark ground; the eyes stay dark on the blue */
 .as-trc__eyes, .as-trc__leg, .as-trc__crawl, .as-trc__pop { transform-box: fill-box; }
 .as-trc__eyes { transform-origin: center; animation: as-trc-blink 4.5s infinite; }
 .as-trc__leg { transform-origin: top center; }
