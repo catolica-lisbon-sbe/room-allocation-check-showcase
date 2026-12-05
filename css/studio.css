@@ -338,7 +338,7 @@ a.as-credit__brand:hover .as-credit__name { text-decoration: underline; text-und
 /* ToolFront: a tool's front page body. Hero with ONE big start button (and an optional live DemoPlayer), then tabs:
    How it works as a static technical workflow (input -> processing -> output) and Personal data (GDPR), optional to read.
    A closing start panel, and a start bar that docks at the bottom while neither start button is on screen. */
-.as-front { max-width: 1200px; margin: 0 auto; padding: 0 32px 64px; }
+.as-front { max-width: 1200px; margin: 0 auto; padding: 0 32px; }   /* no bottom padding: the footer brings its own 96px (owner, 05/12/2026) */
 body:has(.as-front) .as-tool__desc { display: none; } /* a tool with a front page shows no header description on any page: the hero says it, and the header lines up like Room Allocation Check */
 body:has(.as-front:not([hidden])) .as-tool__title-row { border-bottom: 0; padding-bottom: 0; }
 .as-front__hero { display: grid; grid-template-columns: minmax(0, 1fr); gap: 56px; align-items: center; padding: 56px 0 40px; }
@@ -434,7 +434,7 @@ body:has(.as-front:not([hidden])) .as-tool__title-row { border-bottom: 0; paddin
   .as-wf__arrow { height: 28px; } .as-wf__arrow .as-icon { transform: rotate(90deg); }
 }
 @media (max-width: 640px) {
-  .as-front { padding: 0 16px 48px; }
+  .as-front { padding: 0 16px; }
   .as-front__lead { font-size: 30px; line-height: 36px; } .as-front__sub { font-size: 16px; line-height: 24px; }
   .as-front__go .as-cta, .as-front__end .as-cta { width: 100%; justify-content: space-between; }
   .as-front__end { padding: 24px 20px; }
