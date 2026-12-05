@@ -316,7 +316,7 @@ button.as-stepper__btn:focus-visible, a.as-stepper__btn:focus-visible { outline:
 @media (prefers-reduced-motion: reduce) { .as-trc__eyes, .as-trc-walker, .as-trc-walker * { animation: none !important; } .as-trc-walker { transform: none; } }
 
 /* StudioCredit: "Brought to you by >_ Automation Studio", one quiet centred line under a hairline at the foot of every tool */
-.as-credit { border-top: 1px solid var(--border); background: var(--background); padding: 20px 16px calc(24px + env(safe-area-inset-bottom, 0px)); }
+.as-credit { margin-top: 96px; /* room above the footer (owner, 05/12/2026) */ border-top: 1px solid var(--border); background: var(--background); padding: 20px 16px calc(24px + env(safe-area-inset-bottom, 0px)); }
 .as-credit__line { margin: 0; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px 8px; font-size: 13px; line-height: 18px; color: var(--muted-foreground); }
 .as-credit__brand { display: inline-flex; align-items: center; gap: 6px; color: var(--foreground); text-decoration: none; }
 .as-credit__name { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; }   /* AUTOMATION STUDIO, in caps in every tool, a step smaller than the line (caps look bigger) */
