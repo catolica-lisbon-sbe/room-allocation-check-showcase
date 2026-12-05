@@ -261,6 +261,7 @@ button.as-stepper__btn:focus-visible, a.as-stepper__btn:focus-visible { outline:
 /* PromptMark ">_" motion, after Motion's OSS Hero: staggered spring entrance (rise 12px, un-blur, fade),
    then the cursor blinks three times and stays on. Hover nudges the arrow forward. */
 .as-prompt { display: inline-block; flex: none; color: var(--brand-blue); overflow: visible; } /* Azul Institucional (the logo blue) in both themes */
+.as-prompt--tile { color: #ffffff; overflow: hidden; } .as-prompt__ground { fill: var(--brand-blue); } /* the square version, as the favicon: white >_ on Azul Institucional in both themes */
 .as-prompt__arrow, .as-prompt__cursor { transform-box: fill-box; --as-rise-y: 12px; }
 .as-prompt__arrow { animation: as-rise var(--motion-enter) var(--ease-spring) 100ms backwards; transition: transform var(--motion-pop) var(--ease-spring); }
 .as-prompt__cursor { animation: as-rise var(--motion-enter) var(--ease-spring) 220ms backwards, as-blink 1s steps(1, end) 1000ms 3; }
