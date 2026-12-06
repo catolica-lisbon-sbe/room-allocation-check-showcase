@@ -320,6 +320,7 @@ button.as-stepper__btn:focus-visible, a.as-stepper__btn:focus-visible { outline:
 .as-credit { margin-top: 96px; /* room above the footer (owner, 05/12/2026) */ border-top: 1px solid var(--border); background: var(--background); padding: 20px 16px calc(24px + env(safe-area-inset-bottom, 0px)); }
 .as-credit__line { margin: 0; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px 8px; font-size: 12px; line-height: 16px; color: var(--muted-foreground); text-align: center; }   /* one short, quiet line (option C, owner, 06/12/2026) */
 .as-credit__brand { display: inline-flex; align-items: center; gap: 5px; color: inherit; text-decoration: none; }
+.as-credit__name { text-transform: uppercase; letter-spacing: .04em; font-size: 11px; }   /* AUTOMATION STUDIO in capitals, a step smaller than the line since capitals look bigger (owner, 06/12/2026); the text stays "Automation Studio" for screen readers */
 a.as-credit__brand:hover .as-credit__name { text-decoration: underline; text-underline-offset: 3px; }
 .as-credit__holder { font-weight: 700; }   /* © Católica Lisbon SBE and the year, in bold (owner, 06/12/2026) */
 .as-credit__mail { display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px; margin: -4px 0; color: inherit; border-radius: 4px; }   /* the address sits behind the icon (title and label carry it), a 24px target */
