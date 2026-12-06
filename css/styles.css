@@ -343,5 +343,3 @@ table.sheet { border-collapse: collapse; font-size: 13px; white-space: nowrap; t
 /* The page title gets focus when a view opens (for screen readers); no box around it */
 h2[tabindex="-1"]:focus, h2[tabindex="-1"]:focus-visible { outline: none; box-shadow: none; }
 
-/* Tracinho (the Studio mascot on the footer line) only on the front page */
-body:has(#front[hidden]) .as-credit .as-trc-track { display: none; }

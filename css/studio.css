@@ -271,51 +271,6 @@ button.as-stepper__btn:focus-visible, a.as-stepper__btn:focus-visible { outline:
 @keyframes as-blink { 50% { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .as-prompt__arrow, .as-prompt__cursor { animation: none; transition: none; } .as-prompt:hover .as-prompt__arrow { transform: none; } }
 
-/* Tracinho: the Studio's mascot, the "_" of ">_" come alive. Sketched ink on a body colour, an optional mood antenna (the brand arrow), and a crawl: halfway down the page he drops in from the top of the screen, lands on the footer line and walks it. Motion after motion.dev: springs, squash and stretch, no spinning. */
-.as-trc { --trc-body: var(--brand-blue); --trc-accent: var(--chart-5); --trc-ink: #131313; display: inline-block; flex: none; overflow: visible; vertical-align: bottom; }
-.as-trc--orange { --trc-body: var(--chart-5); --trc-accent: var(--brand-blue); }
-.as-trc__body { fill: var(--trc-body); }
-.as-trc__accent { fill: var(--trc-accent); }
-.as-trc__ink { fill: none; stroke: var(--trc-ink); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-.as-trc__ink .as-trc__dot { fill: var(--trc-ink); stroke: none; }
-.as-trc__ink .as-trc__outline, .as-trc__leg path:first-child { stroke-width: 2.4; } /* the reference sketch's thick pen */
-.as-trc__ink .as-trc__ghost { stroke-width: 1.1; opacity: .7; } /* a second, fainter pencil line on each leg */
-[data-theme="dark"] .as-trc-track { display: none; }   /* no Tracinho in the dark theme (owner, 04/12/2026) */
-.as-trc__eyes, .as-trc__leg, .as-trc__crawl, .as-trc__pop { transform-box: fill-box; }
-.as-trc__eyes { transform-origin: center; animation: as-trc-blink 4.5s infinite; }
-.as-trc__leg { transform-origin: top center; }
-.as-trc__crawl { transform-origin: bottom center; }
-.as-trc__pop { opacity: 0; transform-origin: bottom center; } /* strokes at the corner he bumps into */
-.as-trc-track { position: absolute; left: 16px; right: 16px; bottom: 100%; height: 0; pointer-events: none; z-index: 30; } /* on the top edge of its positioned parent (the footer) */
-.as-trc-walker { position: absolute; left: 0; bottom: -1px; width: var(--trc-w, 44px); pointer-events: auto; transform: translateY(var(--trc-fall, 0px)); }
-.as-trc-track:not(.is-dropping):not(.is-landed) .as-trc-walker { visibility: hidden; } /* hidden until he drops in */
-.as-trc-walker .as-trc { display: block; width: 100%; height: auto; transform-origin: 50% 100%; }
-@media (max-width: 640px) { .as-trc-track { display: none; } }   /* not on phones (owner, 04/12/2026) */
-.as-trc-track.is-dropping .as-trc__leg { animation: as-trc-step .14s linear infinite alternate; } /* falling: legs flail, body wobbles */
-.as-trc-track.is-dropping .as-trc__crawl { animation: as-trc-wobble .3s ease-in-out infinite alternate; }
-.as-trc-track.is-landed .as-trc-walker { animation: as-trc-crawl var(--trc-lap, 30s) linear 1s infinite; }
-.as-trc-track.is-landed .as-trc-walker .as-trc { animation: as-trc-land .8s; }
-.as-trc-track.is-landed .as-trc__leg { animation: as-trc-step .42s var(--ease-spring) infinite alternate; }
-.as-trc-track.is-landed .as-trc__leg--b { animation-direction: alternate-reverse; }
-.as-trc-track.is-landed .as-trc__crawl { animation: as-trc-squash .42s var(--ease-spring) infinite alternate; }
-.as-trc-track.is-landed .as-trc__look { animation: as-trc-look var(--trc-lap, 30s) 1s infinite; } /* at each end the face springs round: he looks back instead of turning */
-.as-trc-track.is-landed .as-trc__pop--r { animation: as-trc-pop-r var(--trc-lap, 30s) 1s infinite; }
-.as-trc-track.is-landed .as-trc__pop--l { animation: as-trc-pop-l var(--trc-lap, 30s) 1s infinite; }
-.as-trc-track.is-landed .as-trc__eyes { animation: as-trc-eyes var(--trc-lap, 30s) 1s infinite; } /* blinks at each turn and halfway along */
-.as-trc-walker:hover, .as-trc-walker:hover * { animation-play-state: paused; }
-.as-credit:has(.as-trc-track), .as-front__end:has(.as-trc-track), .as-done:has(.as-trc-track) { position: relative; }
-@keyframes as-trc-blink { 0%, 93%, 98%, 100% { transform: none; } 95.5% { transform: scaleY(.15); } }
-@keyframes as-trc-step { from { transform: rotate(-16deg); } to { transform: rotate(16deg); } }
-@keyframes as-trc-wobble { from { transform: rotate(-5deg); } to { transform: rotate(5deg); } }
-@keyframes as-trc-squash { from { transform: none; } to { transform: scale(1.07, .9); } }
-@keyframes as-trc-land { 0% { transform: scale(1.16, .76); animation-timing-function: cubic-bezier(.34, 1.56, .64, 1); } 40% { transform: translateY(-7px) scale(.96, 1.05); animation-timing-function: ease-in; } 70% { transform: scale(1.05, .93); } 100% { transform: none; } }
-@keyframes as-trc-pop-r { 0%, 45.7% { opacity: 0; transform: scale(.3); } 46.1% { opacity: 1; transform: scale(1.2); } 46.8% { opacity: 1; transform: translate(1px, -1px); } 47.5%, 100% { opacity: 0; transform: translate(3px, -3px); } }
-@keyframes as-trc-pop-l { 0%, 95.7% { opacity: 0; transform: scale(.3); } 96.1% { opacity: 1; transform: scale(1.2); } 96.8% { opacity: 1; transform: translate(-1px, -1px); } 97.5%, 100% { opacity: 0; transform: translate(-3px, -3px); } }
-@keyframes as-trc-eyes { 0%, 23.8%, 25.2%, 47.2%, 48.6%, 73.8%, 75.2%, 97.2%, 98.6%, 100% { transform: none; } 24.5%, 47.9%, 74.5%, 97.9% { transform: scaleY(.15); } }
-@keyframes as-trc-crawl { 0% { left: 0; } 46%, 50% { left: calc(100% - var(--trc-w, 44px)); } 96%, 100% { left: 0; } }
-@keyframes as-trc-look { 0%, 46% { transform: none; animation-timing-function: var(--ease-spring); } 48.5%, 96% { transform: translateX(-6px); animation-timing-function: var(--ease-spring); } 98.5%, 100% { transform: none; } }
-@media (prefers-reduced-motion: reduce) { .as-trc__eyes, .as-trc-walker, .as-trc-walker * { animation: none !important; } .as-trc-walker { transform: none; } }
-
 /* StudioCredit: "Brought to you by >_ Automation Studio", one quiet centred line under a hairline at the foot of every tool */
 .as-credit { border-top: 1px solid var(--border); background: var(--background); padding: 20px 16px calc(24px + env(safe-area-inset-bottom, 0px)); }
 .as-credit__line { margin: 0; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px 8px; font-size: 12px; line-height: 16px; color: var(--muted-foreground); text-align: center; }   /* one short, quiet line (option C, owner, 06/12/2026) */
