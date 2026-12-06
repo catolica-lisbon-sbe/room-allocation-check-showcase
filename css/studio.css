@@ -267,6 +267,7 @@ button.as-stepper__btn:focus-visible, a.as-stepper__btn:focus-visible { outline:
 .as-prompt__cursor { animation: as-rise var(--motion-enter) var(--ease-spring) 220ms backwards, as-blink 1s steps(1, end) 1000ms 3; }
 .as-prompt:hover .as-prompt__arrow { transform: translateX(4px); }
 .as-prompt--still .as-prompt__arrow, .as-prompt--still .as-prompt__cursor { animation: none; }
+.as-credit .as-prompt:hover .as-prompt__arrow { transform: none; }   /* the footer has no motion (owner, 06/12/2026) */
 @keyframes as-blink { 50% { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .as-prompt__arrow, .as-prompt__cursor { animation: none; transition: none; } .as-prompt:hover .as-prompt__arrow { transform: none; } }
 
