@@ -144,7 +144,7 @@
         off();
         var d = line.getBoundingClientRect().top;   /* from the top of the screen down to his line */
         if (d < 4) return land();
-        var t = Math.min(4.2, Math.max(1.6, Math.sqrt(2 * d / 300)));   /* a slow, floaty gravity */
+        var t = Math.min(5, Math.max(2, Math.sqrt(2 * d / 200)));   /* a slow, floaty gravity */
         walker.style.transition = 'none'; walker.style.setProperty('--trc-fall', -d + 'px'); void walker.offsetWidth;
         track.classList.add('is-dropping');
         walker.style.transition = 'transform ' + t + 's cubic-bezier(.5, 0, 1, .6)';
