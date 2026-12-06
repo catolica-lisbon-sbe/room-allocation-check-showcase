@@ -317,7 +317,7 @@ button.as-stepper__btn:focus-visible, a.as-stepper__btn:focus-visible { outline:
 @media (prefers-reduced-motion: reduce) { .as-trc__eyes, .as-trc-walker, .as-trc-walker * { animation: none !important; } .as-trc-walker { transform: none; } }
 
 /* StudioCredit: "Brought to you by >_ Automation Studio", one quiet centred line under a hairline at the foot of every tool */
-.as-credit { margin-top: 96px; /* room above the footer (owner, 05/12/2026) */ border-top: 1px solid var(--border); background: var(--background); padding: 20px 16px calc(24px + env(safe-area-inset-bottom, 0px)); }
+.as-credit { border-top: 1px solid var(--border); background: var(--background); padding: 20px 16px calc(24px + env(safe-area-inset-bottom, 0px)); }
 .as-credit__line { margin: 0; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px 8px; font-size: 12px; line-height: 16px; color: var(--muted-foreground); text-align: center; }   /* one short, quiet line (option C, owner, 06/12/2026) */
 .as-credit__brand { display: inline-flex; align-items: center; gap: 5px; color: inherit; text-decoration: none; }
 .as-credit__name { text-transform: uppercase; letter-spacing: .04em; font-size: 11px; }   /* AUTOMATION STUDIO in capitals, a step smaller than the line since capitals look bigger (owner, 06/12/2026); the text stays "Automation Studio" for screen readers */
@@ -341,7 +341,7 @@ a.as-credit__brand:hover .as-credit__name { text-decoration: underline; text-und
 /* ToolFront: a tool's front page body. Hero with ONE big start button (and an optional live DemoPlayer), then tabs:
    How it works as a static technical workflow (input -> processing -> output) and Personal data (GDPR), optional to read.
    A closing start panel, and a start bar that docks at the bottom while neither start button is on screen. */
-.as-front { max-width: 1200px; margin: 0 auto; padding: 0 32px; }   /* no bottom padding: the footer brings its own 96px (owner, 05/12/2026) */
+.as-front { max-width: 1200px; margin: 0 auto; padding: 0 32px 64px; }
 body:has(.as-front) .as-tool__desc { display: none; } /* a tool with a front page shows no header description on any page: the hero says it, and the header lines up like Room Allocation Check */
 body:has(.as-front:not([hidden])) .as-tool__title-row { border-bottom: 0; padding-bottom: 0; }
 .as-front__hero { display: grid; grid-template-columns: minmax(0, 1fr); gap: 56px; align-items: center; padding: 56px 0 40px; }
@@ -437,7 +437,7 @@ body:has(.as-front:not([hidden])) .as-tool__title-row { border-bottom: 0; paddin
   .as-wf__arrow { height: 28px; } .as-wf__arrow .as-icon { transform: rotate(90deg); }
 }
 @media (max-width: 640px) {
-  .as-front { padding: 0 16px; }
+  .as-front { padding: 0 16px 48px; }
   .as-front__lead { font-size: 30px; line-height: 36px; } .as-front__sub { font-size: 16px; line-height: 24px; }
   .as-front__go .as-cta, .as-front__end .as-cta { width: 100%; justify-content: space-between; }
   .as-front__end { padding: 24px 20px; }
