@@ -155,7 +155,7 @@
       var on = function () {
         if (!track.offsetParent) return;   /* hidden (not the front page): wait */
         var max = document.documentElement.scrollHeight - window.innerHeight;
-        if ((max <= 24 || window.scrollY / max >= 0.5) && line.getBoundingClientRect().top <= window.innerHeight) drop();   /* halfway down, and once his line is on screen, so the fall is never longer than the screen */
+        if (max <= 24 || line.getBoundingClientRect().top <= window.innerHeight * 1.5) drop();   /* once his line is within half a screen below the fold: he falls as the footer scrolls in */
       };
       if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) { land(); return off; }
       window.addEventListener('scroll', on, { passive: true }); window.addEventListener('hashchange', later);
