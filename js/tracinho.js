@@ -11,7 +11,7 @@
     moon: '#theme-toggle',     /* he sleeps under the theme switch */
     floor: '.as-credit',       /* the footer credit line */
     toggle: '#trc-btn',        /* the Tracinho button, before the theme switch */
-    toggleTitle: function (on) { return t(on ? 'Focused mode: hide Tracinho' : 'Playful mode: bring Tracinho in'); },
+    toggleTitle: function (on) { return t(on ? 'Hide Tracinho' : 'Bring Tracinho in'); },
     keys: 'always',
     ready: function () { var n = document.querySelector('.as-front__demo'); return document.querySelector('.as-credit') && n && n.offsetParent; }
   });

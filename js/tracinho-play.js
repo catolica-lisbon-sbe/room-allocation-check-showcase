@@ -12,7 +12,7 @@
    On/off: pass toggle: a selector for an empty element in the header's button row.
      - An empty div (e.g. class as-lang): the engine builds an Off/On switch in it, his icon then two options, like the EN/PT switch;
        toggleOption is the class for the two options (e.g. 'as-lang__opt') and toggleActive the class of the chosen one (default 'is-on').
-     - An empty button (e.g. class as-theme): the engine draws his icon in it (eyes open when on, eyes shut when off) and it toggles.
+     - An empty button (e.g. class as-theme): the engine draws his icon in it and it toggles. Like a theme toggle, the icon shows what a click does: open eyes to bring him in, cool shades to hide him.
    He starts switched off on every visit unless defaultOn: true; switched on, he pops out of the switch, flips, lands on the box below,
    cheers and shows the keys. Off, he is hidden and the page keeps all its keys and clicks. The button lets people choose a playful page
    (Tracinho on) or a focused one (off); its tooltip says so. toggleTitle: function (on) { return '...'; } gives it in the page's language,
@@ -25,7 +25,7 @@
   var CSS = [
     '#trc-layer { position: absolute; left: 0; top: 0; width: 0; height: 0; z-index: 40; pointer-events: none; }',
     '@media (max-width: 639px) { #trc-layer { display: none; } }',
-    '.trc-toggle svg { width: 16px; height: 16px; display: block; overflow: visible; }',
+    '.trc-toggle svg { width: 20px; height: 20px; display: block; overflow: visible; }',
     '.trc-toggle .trc-switch__icon { display: inline-flex; align-items: center; padding: 0 4px 0 6px; }',   /* the switch: his icon, then Off and On */
     '.trc-toggle.trc-launch svg { animation: trc-launch .5s cubic-bezier(.34,1.56,.64,1); }',   /* switched on: the icon squashes and springs, as if it launched him */
     '@keyframes trc-launch { 0% { transform: none; } 25% { transform: scale(1.25, .6) translateY(3px); } 60% { transform: scale(.85, 1.25) translateY(-3px); } 100% { transform: none; } }',
@@ -94,8 +94,8 @@
     var q = function (n) { return layer.querySelector('[data-trc="' + n + '"]'); };
     /* On/off: a switch (cfg.toggle) hides him and gives the keys and clicks back to the page. */
     var on = !cfg.toggle || cfg.defaultOn === true;   /* with a switch he starts off on every visit and only appears once someone switches him on */
-    var ICON_ON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="10" width="18" height="7.5" rx="1.2"/><circle cx="9.6" cy="13.75" r="1.25" fill="currentColor" stroke="none"/><circle cx="14.4" cy="13.75" r="1.25" fill="currentColor" stroke="none"/></svg>';
-    var ICON_OFF = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="10" width="18" height="7.5" rx="1.2"/><path d="M8.2 13.6q1.4 1.1 2.8 0M13 13.6q1.4 1.1 2.8 0" stroke-width="1.6"/></svg>';
+    var ICON_ON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6.5" width="18" height="11" rx="1.6"/><path fill="currentColor" fill-rule="evenodd" stroke="none" d="M4.6 9.2H11.4L10.8 12.9Q10.6 14.2 9.3 14.2H7Q5.6 14.2 5.3 12.9ZM12.6 9.2H19.4L18.7 12.9Q18.4 14.2 17 14.2H14.7Q13.4 14.2 13.2 12.9ZM6.6 12.2L8.6 10.4V11.3L6.6 13.1ZM14.6 12.2L16.6 10.4V11.3L14.6 13.1Z"/><path d="M4 9.3H20" stroke-width="1.4"/></svg>';   /* on: cool shades - click to hide him (like the moon, the icon shows what a click does) */
+    var ICON_OFF = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6.5" width="18" height="11" rx="1.6"/><circle cx="9.3" cy="12" r="2" fill="currentColor" stroke="none"/><circle cx="14.7" cy="12" r="2" fill="currentColor" stroke="none"/></svg>';   /* off: eyes open, the action - click to wake him */
     function paintToggles() {
       if (!cfg.toggle) return;
       var act = cfg.toggleActive || 'is-on';
@@ -119,7 +119,7 @@
         b.innerHTML = on ? ICON_ON : ICON_OFF;
         b.setAttribute('aria-pressed', on ? 'true' : 'false');
         b.setAttribute('aria-label', 'Tracinho');
-        b.title = cfg.toggleTitle ? cfg.toggleTitle(on) : (on ? 'Focused mode: hide Tracinho' : 'Playful mode: bring Tracinho in');   /* the button chooses between a playful and a focused page */
+        b.title = cfg.toggleTitle ? cfg.toggleTitle(on) : (on ? 'Hide Tracinho' : 'Bring Tracinho in');   /* the button chooses between a playful and a focused page */
       });
     }
     var sel = function (s) { return s ? document.querySelector(s) : null; };
