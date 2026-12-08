@@ -20,6 +20,8 @@
     'Switch to light theme': 'Mudar para o tema claro',
     'Dark theme': 'Tema escuro',
     'Light theme': 'Tema claro',
+    'Playful mode: bring Tracinho in': 'Modo lúdico: chamar o Tracinho',
+    'Focused mode: hide Tracinho': 'Modo foco: esconder o Tracinho',
     'Brought to you by': 'Feito por',
 
     /* Front page */
