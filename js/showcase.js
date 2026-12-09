@@ -84,10 +84,11 @@
     var cap = document.getElementById('demo-cap'), capT = document.getElementById('demo-stage'), capN = demo.querySelector('.as-demo__n');
     var stagesEl = demo.querySelector('.as-demo__stages'), play = demo.querySelector('.as-demo__toggle');
     var cur = 0, paused = reduce, visible = false, started = false, t1 = 0, t2 = 0;
-    // One progress bar per step of the page, its demo actions as segments, with "1 · Add your files" under it.
+    // One progress bar per step of the page, its demo actions as segments, with "2 · Add your files" under it.
+    // Numbered from 2: step 1 of the step list is "About this tool", this front page.
     var stageEls = STAGES.map(function (s, k) {
       var el = document.createElement('div'); el.className = 'as-demo__stage';
-      el.innerHTML = '<div class="as-demo__dots"></div><span class="as-demo__stage-t">' + (k + 1) + '<span class="as-demo__stage-l"></span></span>';
+      el.innerHTML = '<div class="as-demo__dots"></div><span class="as-demo__stage-t">' + (k + 2) + '<span class="as-demo__stage-l"></span></span>';
       stagesEl.appendChild(el); return el;
     });
     var dots = { children: [] };
@@ -107,7 +108,7 @@
     caption(0);
     if (window.I18N) I18N.on(function () { labels(); caption(cur); bodyEl.innerHTML = screen(shown); });
     function caption(i) {
-      var k = STEPS[i].stage; capN.textContent = k + 1; capT.textContent = t(STAGES[k]); cap.textContent = t(STEPS[i].caption);
+      var k = STEPS[i].stage; capN.textContent = k + 2; capT.textContent = t(STAGES[k]); cap.textContent = t(STEPS[i].caption);
       stageEls.forEach(function (el, j) { el.classList.toggle('is-current', j === k); });
     }
     var shown = 0;   // the screen drawn now (redrawn as it is after a language switch)
