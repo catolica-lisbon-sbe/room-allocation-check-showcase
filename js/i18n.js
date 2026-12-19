@@ -13,6 +13,7 @@
   var PT = {
     /* Header and footer */
     'Staff only': 'Só staff',
+    'Demo version': 'Versão de demonstração',
     'Language': 'Idioma',
     'Room Allocation Check: front page': 'Room Allocation Check: página inicial',
     'Breadcrumb': 'Localização',
