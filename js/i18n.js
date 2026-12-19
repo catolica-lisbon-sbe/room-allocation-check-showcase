@@ -41,9 +41,9 @@
     'Input': 'Entrada',
     'Processing · in the browser': 'Processamento · no browser',
     'Output': 'Saída',
-    'Enrolments from Fenix': 'Inscrições do Fenix',
+    'Enrolments from the academic management system': 'Inscrições do sistema de gestão académica',
     'Cleaned by the macro to anonymize data.': 'Limpas pela macro para anonimizar os dados.',
-    'Room allocation from Bullet': 'Alocação de salas do Bullet',
+    'Room allocation from the timetabling system': 'Alocação de salas do sistema de horários',
     'One click to get the timetable, or an extraction file.': 'Um clique para obter o horário, ou um ficheiro de extração.',
     'Room capacities': 'Capacidade das salas',
     'built in': 'incluída',
@@ -68,7 +68,7 @@
     'Overbooked, too big and double bookings: room fit, free rooms and swaps.':
       'Sobrelotadas, em salas grandes demais e reservas duplas: ocupação, salas livres e trocas.',
     'All classes': 'Todas as aulas',
-    'Every Bullet row with its room, Dif and status, with Excel-style filters.': 'Cada linha do Bullet com a sala, Dif e estado, com filtros como no Excel.',
+    'Every timetable row with its room, Dif and status, with Excel-style filters.': 'Cada linha do horário com a sala, Dif e estado, com filtros como no Excel.',
     'Report': 'Relatório',
     'The full check, or only what\'s shown.': 'A verificação completa, ou só o que está à vista.',
     'Anonymized file only': 'Só ficheiros anonimizados',
@@ -79,11 +79,11 @@
     'Files are read on this computer; nothing is uploaded, sent or saved.': 'Os ficheiros são lidos neste computador; nada é carregado, enviado ou guardado.',
     'Only what the check needs': 'Só o que a verificação precisa',
     'minimal': 'mínimo',
-    'From Bullet, only course, section, room, day, time, weeks and unit are used.':
-      'Do Bullet usa-se só a disciplina, o turno, a sala, o dia, a hora, as semanas e a unidade.',
+    'From the timetabling system, only course, section, room, day, time, weeks and unit are used.':
+      'Do sistema de horários usa-se só a disciplina, o turno, a sala, o dia, a hora, as semanas e a unidade.',
     'No personal data in reports': 'Sem dados pessoais nos relatórios',
     'left out': 'excluídos',
-    'Personal data in the Bullet file is left out of every report.': 'Os dados pessoais do ficheiro do Bullet ficam fora de todos os relatórios.',
+    'Personal data in the timetable file is left out of every report.': 'Os dados pessoais do ficheiro do horário ficam fora de todos os relatórios.',
     'Clear at any time': 'Limpe a qualquer momento',
     '1 click': '1 clique',
     'Clear data removes the files; going back to this page clears them too.': 'Limpar dados remove os ficheiros; voltar a esta página também os limpa.',
@@ -93,18 +93,18 @@
     /* The demo (also the page's own words) */
     'Add your files': 'Adicione os seus ficheiros',
     'Check the results': 'Veja os resultados',
-    'Add the clean Fenix file': 'Adicione o ficheiro limpo do Fenix',
+    'Add the clean enrolment file': 'Adicione o ficheiro limpo das inscrições',
     'Get the timetable: every box turns green': 'Obtenha o horário: todas as caixas ficam verdes',
     'Click Next: Check the results': 'Clique em Seguinte: Veja os resultados',
     'Click Overbooked to see the problems': 'Clique em Sobrelotadas para ver os problemas',
     'Pick a free room of the right size': 'Escolha uma sala livre do tamanho certo',
     'Change the rules if you need to': 'Mude as regras se precisar',
-    'Fenix enrolments': 'Inscrições do Fenix',
+    'Enrolments': 'Inscrições do sistema de gestão académica',
     'Choose the clean file': 'Escolher o ficheiro limpo',
     'or drop it here': 'ou largue-o aqui',
     'Clean file · {n} sections': 'Ficheiro limpo · {n} turnos',
-    'Bullet timetable': 'Horário do Bullet',
-    'Get timetable from Bullet': 'Obter o horário do Bullet',
+    'Timetable': 'Horário',
+    'Get timetable': 'Obter o horário',
     'Semester 1 · {n} classes': 'Semestre 1 · {n} aulas',
     'Room capacity': 'Capacidade das salas',
     'Built in · {n} rooms': 'Incluída · {n} salas',
@@ -128,7 +128,7 @@
     '{n} weeks': '{n} semanas',
     'Free rooms': 'Salas livres',
     'No free room of the right size': 'Nenhuma sala livre do tamanho certo',
-    '→ Move {c} to {r} in Bullet': '→ Mude {c} para a {r} no Bullet',
+    '→ Move {c} to {r} in the timetabling system': '→ Mude {c} para a {r} no sistema de horários',
     'Problems ({n})': 'Problemas ({n})',
     'All classes (Excel view)': 'Todas as aulas (vista Excel)',
     'Not checked': 'Não verificadas',
@@ -139,8 +139,8 @@
     'Mon': 'Seg', 'Tue': 'Ter', 'Wed': 'Qua', 'Thu': 'Qui', 'Fri': 'Sex', 'Sat': 'Sáb', 'Sun': 'Dom'
   };
   var HTML = {
-    'need-fenix': 'A exportação das <b>inscrições do Fenix</b>, limpa pela macro (instruções no passo seguinte)',
-    'you-decide': '<b>A decisão é sua:</b> corrija primeiro as aulas sobrelotadas, no Bullet.'
+    'need-fenix': 'A exportação das <b>inscrições do sistema de gestão académica</b>, limpa pela macro (instruções no passo seguinte)',
+    'you-decide': '<b>A decisão é sua:</b> corrija primeiro as aulas sobrelotadas, no sistema de horários.'
   };
 
   var q = /[?&]lang=(en|pt)\b/i.exec(location.search);

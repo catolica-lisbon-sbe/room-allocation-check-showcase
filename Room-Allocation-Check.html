@@ -8,7 +8,7 @@
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
   <!-- Theme before the first paint: the saved choice (shared "studio-theme" key), else the system's. -->
-  <script>try{var t=localStorage.getItem('studio-theme');if(!t&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)t='dark';document.documentElement.setAttribute('data-theme',t||'light');}catch(e){document.documentElement.setAttribute('data-theme','light');}</script>
+  <script>try{var t=localStorage.getItem('studio-theme');var q=/[?&]theme=(light|dark)\b/.exec(location.search);if(q)t=q[1];document.documentElement.setAttribute('data-theme',t||'light');}catch(e){document.documentElement.setAttribute('data-theme','light');}</script>
   <!-- Automation Studio design system: tokens and shared tool parts (copied, never edited here), then the app's own styles. -->
   <link rel="stylesheet" href="css/tokens.css?v=20261209b">
   <link rel="stylesheet" href="css/studio.css?v=20261209b">
@@ -62,7 +62,7 @@
             </div>
             <button type="button" class="as-demo__toggle" aria-pressed="false" aria-label="Pause demo" title="Pause demo"><span class="as-demo__toggle-i"><svg class="as-icon as-demo__toggle-svg i-pause" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><rect x="14" y="4" width="4" height="16" rx="1"/><rect x="6" y="4" width="4" height="16" rx="1"/></svg><svg class="as-icon as-demo__toggle-svg i-play" width="26" height="26" viewBox="0 0 24 24" aria-hidden="true" style="display:none"><path d="M6 3 20 12 6 21Z"/></svg></span></button>
           </div>
-          <p class="as-demo__caption" aria-live="polite"><span class="as-demo__n">2</span><span class="as-demo__cap"><span class="as-demo__cap-t" id="demo-stage">Add your files</span><small class="as-demo__cap-d" id="demo-cap">Add the clean Fenix file</small></span></p>
+          <p class="as-demo__caption" aria-live="polite"><span class="as-demo__n">2</span><span class="as-demo__cap"><span class="as-demo__cap-t" id="demo-stage">Add your files</span><small class="as-demo__cap-d" id="demo-cap">Add the clean enrolment file</small></span></p>
           <div class="as-demo__foot"><div class="as-demo__stages"></div></div>
         </div>
       </div>
@@ -79,8 +79,8 @@
           <div class="as-wf__col">
             <p class="as-wf__h">Input</p>
             <ul class="as-wf__list">
-              <li class="as-wf__node"><div class="as-wf__top"><b>Enrolments from Fenix</b><span class="as-wf__fmt">.xlsx</span></div><p>Cleaned by the macro to anonymize data.</p></li>
-              <li class="as-wf__node"><div class="as-wf__top"><b>Room allocation from Bullet</b><span class="as-wf__fmt">API · .csv</span></div><p>One click to get the timetable, or an extraction file.</p></li>
+              <li class="as-wf__node"><div class="as-wf__top"><b>Enrolments from the academic management system</b><span class="as-wf__fmt">.xlsx</span></div><p>Cleaned by the macro to anonymize data.</p></li>
+              <li class="as-wf__node"><div class="as-wf__top"><b>Room allocation from the timetabling system</b><span class="as-wf__fmt">API · .csv</span></div><p>One click to get the timetable, or an extraction file.</p></li>
               <li class="as-wf__node"><div class="as-wf__top"><b>Room capacities</b><span class="as-wf__fmt">built in</span></div><p>Seats per room; predefined or dropped in.</p></li>
               <li class="as-wf__node"><div class="as-wf__top"><b>Rules</b><span class="as-wf__fmt">form</span></div><p>You define when a class counts as overbooked or too big.</p></li>
             </ul>
@@ -103,10 +103,10 @@
             <p class="as-wf__h">Output</p>
             <ul class="as-wf__list">
               <li class="as-wf__node"><div class="as-wf__top"><b>Problems</b><span class="as-wf__fmt">screen</span></div><p>Overbooked, too big and double bookings: room fit, free rooms and swaps.</p></li>
-              <li class="as-wf__node"><div class="as-wf__top"><b>All classes</b><span class="as-wf__fmt">screen</span></div><p>Every Bullet row with its room, Dif and status, with Excel-style filters.</p></li>
+              <li class="as-wf__node"><div class="as-wf__top"><b>All classes</b><span class="as-wf__fmt">screen</span></div><p>Every timetable row with its room, Dif and status, with Excel-style filters.</p></li>
               <li class="as-wf__node"><div class="as-wf__top"><b>Report</b><span class="as-wf__fmt">.xlsx</span></div><p>The full check, or only what's shown.</p></li>
             </ul>
-            <p class="as-wf__decide" data-i18n="you-decide"><b>You decide:</b> fix the overbooked classes first, in Bullet.</p>
+            <p class="as-wf__decide" data-i18n="you-decide"><b>You decide:</b> fix the overbooked classes first, in the timetabling system.</p>
           </div>
         </div>
       </div>
@@ -114,8 +114,8 @@
         <ul class="as-wf__list as-gdpr">
           <li class="as-wf__node"><div class="as-wf__top"><b>Anonymized file only</b><span class="as-wf__fmt">checked</span></div><p>The page refuses an enrolment file that still has personal data.</p></li>
           <li class="as-wf__node"><div class="as-wf__top"><b>Stays in the browser</b><span class="as-wf__fmt">local only</span></div><p>Files are read on this computer; nothing is uploaded, sent or saved.</p></li>
-          <li class="as-wf__node"><div class="as-wf__top"><b>Only what the check needs</b><span class="as-wf__fmt">minimal</span></div><p>From Bullet, only course, section, room, day, time, weeks and unit are used.</p></li>
-          <li class="as-wf__node"><div class="as-wf__top"><b>No personal data in reports</b><span class="as-wf__fmt">left out</span></div><p>Personal data in the Bullet file is left out of every report.</p></li>
+          <li class="as-wf__node"><div class="as-wf__top"><b>Only what the check needs</b><span class="as-wf__fmt">minimal</span></div><p>From the timetabling system, only course, section, room, day, time, weeks and unit are used.</p></li>
+          <li class="as-wf__node"><div class="as-wf__top"><b>No personal data in reports</b><span class="as-wf__fmt">left out</span></div><p>Personal data in the timetable file is left out of every report.</p></li>
           <li class="as-wf__node"><div class="as-wf__top"><b>Clear at any time</b><span class="as-wf__fmt">1 click</span></div><p>Clear data removes the files; going back to this page clears them too.</p></li>
         </ul>
       </div>

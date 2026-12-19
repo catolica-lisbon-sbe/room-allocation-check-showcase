@@ -5,7 +5,7 @@ Católica-Lisbon SBE): what the tool does, a live demo on **sample data**, how i
 personal data. It is linked from the Automation Studio portfolio.
 
 The tool itself is for the timetabling team only: its repository is private and the team opens it from the
-team's Teams folder. This page has **no check, no file upload, no room list and no macro**, and no data of any kind.
+team's shared folder. This page has **no check, no file upload, no room list and no macro**, and no data of any kind.
 
 Open `Room-Allocation-Check.html` (`index.html` only forwards to it). GitHub Pages publishes `main`.
 

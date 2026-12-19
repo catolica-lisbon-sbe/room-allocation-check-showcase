@@ -34,7 +34,7 @@
   var N = window.I18N ? I18N.num : function (n) { return n.toLocaleString('en'); };
   var STAGES = ['Add your files', 'Check the results'];
   var STEPS = [
-    { stage: 0, caption: 'Add the clean Fenix file', target: '[data-t="enrol"]' },
+    { stage: 0, caption: 'Add the clean enrolment file', target: '[data-t="enrol"]' },
     { stage: 0, caption: 'Get the timetable: every box turns green', target: '[data-t="bullet"] .rd-btn' },
     { stage: 0, caption: 'Click Next: Check the results', target: '.rd-go' },
     { stage: 1, caption: 'Click Overbooked to see the problems', target: '.rd-tile.over', duration: 3200 },
@@ -49,8 +49,8 @@
           (on ? '<span class="ok">' + ok + '</span>' : idle) + '</div>';
       };
       return '<div class="rd-page"><p class="rd-h">' + t('Add your files') + '</p><div class="rd-files">' +
-        box('enrol', done >= 1, t('Fenix enrolments'), '<span class="rd-btn">' + t('Choose the clean file') + '</span><span class="rd-mut">' + t('or drop it here') + '</span>', t('Clean file · {n} sections', { n: N(1204) })) +
-        box('bullet', done >= 2, t('Bullet timetable'), '<span class="rd-btn">' + t('Get timetable from Bullet') + '</span>', t('Semester 1 · {n} classes', { n: N(829) })) +
+        box('enrol', done >= 1, t('Enrolments'), '<span class="rd-btn">' + t('Choose the clean file') + '</span><span class="rd-mut">' + t('or drop it here') + '</span>', t('Clean file · {n} sections', { n: N(1204) })) +
+        box('bullet', done >= 2, t('Timetable'), '<span class="rd-btn">' + t('Get timetable') + '</span>', t('Semester 1 · {n} classes', { n: N(829) })) +
         box('', true, t('Room capacity'), '', t('Built in · {n} rooms', { n: 25 })) + '</div>' +
         (done >= 2 ? '<div class="rd-gobar"><span>' + t('All set.') + '</span><span class="rd-go">' + t('Next: Check the results') + ' →</span></div>' : '') + '</div>';
     }
@@ -67,7 +67,7 @@
           '<span class="rd-mut">' + t('Free rooms') + '</span><span class="rd-chip' + (done >= 5 ? ' is-on' : '') + '"><b>Classroom 513</b> ' + t('{n} seats', { n: 60 }) + '</span>') +
         (done >= 4 ? '' : row('double', 'Marketing Management', 'Auditorium 521 · ' + t('Tue') + ' 14:00', t('pill|Double booking'), '<b>59 + 31</b> / ' + t('{n} seats', { n: 138 }), 0,
           t('Overlap in {w}', { w: t('{n} weeks', { n: 6 }) }), '<span class="rd-mut">' + t('No free room of the right size') + '</span>')) +
-        '</div>' + (done >= 5 ? '<p class="rd-next">' + t('→ Move {c} to {r} in Bullet', { c: 'Corporate Finance', r: 'Classroom 513' }) + '</p>' : '');
+        '</div>' + (done >= 5 ? '<p class="rd-next">' + t('→ Move {c} to {r} in the timetabling system', { c: 'Corporate Finance', r: 'Classroom 513' }) + '</p>' : '');
     } else {
       body = '<div class="rd-rules"><p class="rd-mut">' + t('The check runs again as soon as you change a rule.') + '</p><p>' + t('Overbooked when enrolled students are more than') + ' <span class="rd-in">100</span> ' + t('% of the seats') + '</p>' +
         '<p>' + t('Too big when enrolled students are fewer than') + ' <span class="rd-in">50</span> ' + t('% of the seats') + '</p></div>';
